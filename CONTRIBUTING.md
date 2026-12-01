@@ -6,7 +6,7 @@ Contribute a useful, reproducible example that someone else can run and understa
 
 1. Fork this repository and create a branch for your contribution.
 2. Create `apps/<app-name>/` using a short, descriptive, lowercase name with hyphens.
-3. Copy [the app README template](templates/app/README.md) into that directory and replace every placeholder.
+3. Write a README in that directory covering the requirements below.
 4. Add the source or supported app export, synthetic sample data, and screenshots.
 5. Follow your own setup guide in a clean environment and record what you verified.
 6. Add a relative link and a one-sentence description to the app lists in the root README and `apps/README.md`.

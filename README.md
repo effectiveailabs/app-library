@@ -21,13 +21,12 @@ Apps may require an Effective AI account and external services. Each app documen
 
 We welcome examples from the Effective AI team and community.
 
-Start with the [app README template](templates/app/README.md), then follow the [contribution guide](CONTRIBUTING.md). Keep each app in its own directory under `apps/<app-name>/`.
+Follow the [contribution guide](CONTRIBUTING.md). Keep each app in its own directory under `apps/<app-name>/`.
 
 ## Repository layout
 
 ```text
 apps/             Published sample apps and their setup guides
-templates/app/    README template for new contributions
 CONTRIBUTING.md   How to contribute and review an app
 LICENSE           MIT license for this repository's original content
 ```
