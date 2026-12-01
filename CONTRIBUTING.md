@@ -5,11 +5,11 @@ Contribute a useful, reproducible example that someone else can run and understa
 ## Add an app
 
 1. Fork this repository and create a branch for your contribution.
-2. Create `apps/<app-name>/` using a short, descriptive, lowercase name with hyphens.
+2. Create `<app-name>/` at the repository root using a short, descriptive, lowercase name with hyphens. For a smaller applet, use `applets/<applet-name>/`.
 3. Write a README in that directory covering the requirements below.
-4. Add the source or supported app export, synthetic sample data, and screenshots.
+4. Put source or supported app exports in `code/`, screenshots in `images/`, and include synthetic sample data. Put longer setup instructions in `setup-guides/` or `docs/`; small apps can keep setup in their README. Create only the directories the example needs.
 5. Follow your own setup guide in a clean environment and record what you verified.
-6. Add a relative link and a one-sentence description to the app lists in the root README and `apps/README.md`.
+6. Add a relative link and a one-sentence description to the app list in the root README.
 7. Open a pull request explaining what the app does, its prerequisites, and the verification you performed.
 
 ## What each app needs
