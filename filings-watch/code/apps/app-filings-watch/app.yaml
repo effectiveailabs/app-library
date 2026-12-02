@@ -1,0 +1,25 @@
+kind: v2
+# Release shape: instructions (agent package only), service (Worker, no UI),
+# or full. `app publish` reads this value; the platform provisions only what
+# the shape needs.
+shape: full
+
+ui:
+  dev_port: null
+  base_path: null
+  env: {}
+
+runtime:
+  kind: cloudflare_worker
+  language: typescript
+  entrypoint: worker/app_backend.ts
+  database:
+    kind: d1
+    binding: DB
+    migrations: worker/migrations
+  assets:
+    kind: r2
+    binding: ASSETS
+  blobs:
+    kind: r2
+    binding: BLOBS

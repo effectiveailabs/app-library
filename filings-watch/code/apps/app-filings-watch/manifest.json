@@ -1,0 +1,25 @@
+{
+  "id": "app-filings-watch",
+  "title": "Filings and Rate Watch",
+  "description": "Watch SERFF filings, rate revisions, and status changes.",
+  "icon": "🔎",
+  "agentName": "general-agent",
+  "hasUi": true,
+  "runtime": {
+    "kind": "cloudflare_worker",
+    "language": "typescript",
+    "entrypoint": "worker/app_backend.ts"
+  },
+  "sequence": [
+    {
+      "type": "send",
+      "message": {
+        "type": "text",
+        "text": "Welcome to **Filings and Rate Watch**! How can I help you?"
+      }
+    }
+  ],
+  "effectiveCapabilities": [
+    "serff:view"
+  ]
+}
