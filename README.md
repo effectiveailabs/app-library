@@ -4,9 +4,7 @@ Open-source example apps built with Effective AI. Explore how they work, run the
 
 ## Apps
 
-The library is getting started. No sample apps have been published yet.
-
-Each published app will be listed here with a description and a link to its directory, containing source, screenshots, setup instructions, and sample data.
+- [Filings and Rate Watch](filings-watch/) tracks new insurance filings, requested rate changes, and approvals with saved watches and optional email alerts.
 
 ## Use an app
 
