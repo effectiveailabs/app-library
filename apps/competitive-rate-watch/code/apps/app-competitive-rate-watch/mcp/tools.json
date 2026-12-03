@@ -1,0 +1,186 @@
+[
+  {
+    "name": "refresh_status",
+    "description": "Latest data refresh run (status, counts, what changed), how many 0% filings still need a reading, and whether publishing waits for review.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "start_refresh",
+    "description": "Start a data refresh: pull every roster filing from SERFF, rebuild the dataset, and stage it. Takes several minutes; poll refresh_status until status is staged or failed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_pending_zero_filings",
+    "description": "0% rate filings that still need a reading of what changed inside them (up to 25 at a time).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_filing_files",
+    "description": "List the files in one SERFF filing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string",
+          "description": "SERFF tracking number"
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_filing_file",
+    "description": "Read one text file from a SERFF filing, 40,000 characters at a time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string",
+          "description": "SERFF tracking number"
+        },
+        "path": {
+          "type": "string",
+          "description": "Path inside the filing, e.g. 'Supporting Document Attachments/Filing Memo.txt'"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 40000
+        }
+      },
+      "required": [
+        "t",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_zero_reading",
+    "description": "Save what changed inside one 0% filing. Every item needs a verbatim quote from the named file; the app checks each quote and drops items it cannot find.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "new_program",
+            "factor_change",
+            "discount_change",
+            "fee_change",
+            "rule_change",
+            "forms_or_wording",
+            "company_adoption",
+            "unclear",
+            "withdrawal",
+            "no_change"
+          ]
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "why_zero": {
+          "type": "string",
+          "maxLength": 110
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "source",
+              "quote"
+            ],
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "before": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "after": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "description": "Path inside the filing the quote comes from"
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 400
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "t",
+        "kind",
+        "headline",
+        "why_zero",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "publish_refresh",
+    "description": "Publish the staged refresh and send emails. While review is on, this only marks it ready for an admin to publish from the app.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "send": {
+          "type": "string",
+          "enum": [
+            "none",
+            "instant",
+            "monthly"
+          ],
+          "description": "instant for the daily run, monthly on the 1st"
+        }
+      },
+      "required": [
+        "send"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
