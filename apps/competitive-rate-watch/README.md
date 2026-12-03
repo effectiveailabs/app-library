@@ -29,7 +29,7 @@ The local sample needs Node.js 20 or later, pnpm 9 and Python 3.10 or later. It 
 From the root of the App Library repository:
 
 ```sh
-cd competitive-rate-watch/code/apps/app-competitive-rate-watch/ui
+cd apps/competitive-rate-watch/code/apps/app-competitive-rate-watch/ui
 pnpm install --frozen-lockfile
 pnpm demo
 ```

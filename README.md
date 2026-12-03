@@ -5,7 +5,7 @@ Open-source example apps built with Effective AI. Explore how they work, run the
 ## Apps
 
 - [Filings and Rate Watch](filings-watch/) tracks new insurance filings, requested rate changes, and approvals with saved watches and optional email alerts.
-- [Competitive Rate Watch](competitive-rate-watch/) watches one insurer's competitors' rate filings in every state, compares their rate moves with the insurer's own, and emails the team what changed.
+- [Competitive Rate Watch](apps/competitive-rate-watch/) watches one insurer's competitors' rate filings in every state, compares their rate moves with the insurer's own, and emails the team what changed.
 
 ## Use an app
 
