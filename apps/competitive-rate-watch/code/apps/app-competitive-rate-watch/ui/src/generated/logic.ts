@@ -580,17 +580,25 @@ export const mockupMethods = (Base) => class extends Base {
     var filtersOn = st.fComp !== 'all' || st.fState !== 'all' || st.fYears !== 'all';
 
     var footprint = function (b) { var seen = {}; F.forEach(function (f) { if (f.b === b && stateOK(f.s)) { seen[f.s] = true; } }); return Object.keys(seen); };
+    // Average change per company, state and year, summed once per render.
+    var bsy = {};
+    F.forEach(function (f) { if (valued(f)) { var k = f.b + '|' + f.s + '|' + f.y; var c = bsy[k] || (bsy[k] = [0, 0]); c[0] += f.v; c[1] += 1; } });
+    // A company's rate level after each year: compounded within each state, then averaged across
+    // the states it files in (a state with no change that year keeps its level).
+    var levels = function (b, ys, fp) {
+      var out = ys.map(function () { return 0; });
+      fp.forEach(function (s) {
+        var x = 1;
+        ys.forEach(function (y, i) { var c = bsy[b + '|' + s + '|' + y]; if (c) { x *= 1 + c[0] / c[1] / 100; } out[i] += x; });
+      });
+      return out.map(function (v) { return v / fp.length; });
+    };
+    // Year-over-year changes of that level, so the chart's line ends at the averaged level.
     var yearly = function (b) {
       var fp = footprint(b);
       if (!fp.length) { return null; }
-      return years.map(function (y) { return footMean(b, y, fp, stateOK); });
-    };
-    var footMean = function (b, y, fp, ok) {
-      var sum = {}, n = {};
-      F.forEach(function (f) { if (f.b === b && f.y === y && ok(f.s) && valued(f)) { sum[f.s] = (sum[f.s] || 0) + f.v; n[f.s] = (n[f.s] || 0) + 1; } });
-      var t = 0;
-      Object.keys(sum).forEach(function (s) { t += sum[s] / n[s]; });
-      return t / fp.length;
+      var lv = levels(b, years, fp);
+      return lv.map(function (v, i) { return (v / (i ? lv[i - 1] : 1) - 1) * 100; });
     };
     var compound = function (vals) { var x = 1; vals.forEach(function (c) { x *= 1 + c / 100; }); return (x - 1) * 100; };
 
@@ -688,8 +696,8 @@ export const mockupMethods = (Base) => class extends Base {
       var seen = {}; F.forEach(function (f) { if (f.b === bi) { seen[f.s] = true; } });
       var n = Object.keys(seen).length;
       if (!n) { return null; }
-      var fpAll = Object.keys(seen);
-      return compound(allYears.map(function (y) { return footMean(bi, y, fpAll, function () { return true; }); }));
+      var lv = levels(bi, allYears, Object.keys(seen));
+      return (lv[lv.length - 1] - 1) * 100;
     };
     var PROG = CFG.programs || {};
     var brandInfo = function (b) {
