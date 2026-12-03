@@ -1,0 +1,27 @@
+{
+  "id": "app-underwriting-desk",
+  "title": "Underwriting Desk",
+  "description": "Underwriting desk for a program run on Effective: submissions read from the broker's documents, the answers the program needs, referrals and sign-offs, quotes, binds and declines.",
+  "icon": "📋",
+  "agentName": "general-agent",
+  "hasUi": true,
+  "runtime": {
+    "kind": "cloudflare_worker",
+    "language": "python",
+    "entrypoint": "worker/app_backend.py"
+  },
+  "sequence": [
+    {
+      "type": "send",
+      "message": {
+        "type": "text",
+        "text": "Welcome to **Underwriting Desk**! How can I help you?"
+      }
+    }
+  ],
+  "effectiveCapabilities": [
+    "records:write",
+    "raters:view",
+    "raters:run"
+  ]
+}
