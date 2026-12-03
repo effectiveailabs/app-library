@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '../App';
 
@@ -25,6 +25,32 @@ const dataset = {
       50,
       '2026-11-01',
       '2026-11-01',
+      'a',
+      null,
+      null,
+      null,
+      1,
+      0,
+    ],
+    // Filed, decided and in effect, all inside the feed window.
+    [
+      'RIVL-2',
+      'CA',
+      1,
+      'Personal Auto',
+      'Rate/Rule',
+      'd',
+      'Approved',
+      '2026-10-05',
+      '2026-11-01',
+      3.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      '2026-11-10',
+      '2026-11-10',
       'a',
       null,
       null,
@@ -77,4 +103,23 @@ test('shows the change feed under the configured customer and title', async () =
     'href',
     'https://acme.effectiveai.app/filing/RIVL-1',
   );
+});
+
+test('lists each change to a filing as its own entry, read separately', async () => {
+  window.history.pushState({}, '', '/');
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>,
+  );
+  expect(await screen.findByText('Rival Insurance filed +3.0% in California')).toBeInTheDocument();
+  expect(screen.getByText('California approved Rival Insurance +3.0%')).toBeInTheDocument();
+  expect(
+    screen.getByText('Rival Insurance’s California change is now in effect'),
+  ).toBeInTheDocument();
+  // RIVL-1: its decision and its effective date; RIVL-2: all three.
+  expect(screen.getByText(/5 new since/)).toBeInTheDocument();
+  fireEvent.click(screen.getByText('California approved Rival Insurance +3.0%'));
+  expect(screen.getByText(/4 new since/)).toBeInTheDocument();
 });

@@ -1015,11 +1015,16 @@ class Component extends DCLogic {
     var CF = CS.filter(yearOK);
     var HF = H.filter(function (f) { return counted(f) && stateOK(f.s) && yearOK(f); });
 
-    var evType = function (f) { return f.sd >= SINCE ? 'filings' : (f.dd && f.dd >= SINCE) ? 'decisions' : 'dates'; };
-    var feedDefs = C.filter(function (f) {
-      return f.sd >= SINCE || (f.dd && f.dd >= SINCE) || (f.kind === 'a' && f.en && f.en >= SINCE && f.en <= TODAY);
-    }).map(function (f) {
-      var et = evType(f);
+    // One entry per change inside the window: a filing submitted, decided and taking effect in it
+    // appears three times, and each entry is read on its own (its id is tracking number + change).
+    var feedEvents = [];
+    C.forEach(function (f) {
+      if (f.sd >= SINCE) { feedEvents.push([f, 'filings']); }
+      if (f.dd && f.dd >= SINCE && f.dd <= TODAY) { feedEvents.push([f, 'decisions']); }
+      if (f.kind === 'a' && f.bk === 'd' && f.en && f.en >= SINCE && f.en <= TODAY) { feedEvents.push([f, 'dates']); }
+    });
+    var feedDefs = feedEvents.map(function (ev) {
+      var f = ev[0], et = ev[1];
       var zero = f.v === 0;
       var when = et === 'filings' ? f.sd : et === 'decisions' ? f.dd : f.en;
       var where = nameOf(f.s);
@@ -1043,7 +1048,7 @@ class Component extends DCLogic {
       var note = zero ? (f.z ? f.z.h : 'Overall 0%, but it is a rate filing. Individual factors may have moved.') : (f.v === null ? (noteText(f) || 'SERFF doesn’t list the overall change.') : '');
       return {
         facts: facts, note: note,
-        id: f.t, f: f, key: zero ? 'hidden' : et, whenRaw: when, when: fmtDay(when), title: title, what: parts.join(' '),
+        id: f.t + ':' + et, f: f, key: zero ? 'hidden' : et, whenRaw: when, when: fmtDay(when), title: title, what: parts.join(' '),
         type: zero ? (f.z ? f.z.label : '0% overall') : et === 'filings' ? 'New rate filing' : et === 'decisions' ? 'Decision' : 'Now in effect',
         kind: zero ? 'review' : et === 'filings' ? 'requested' : et === 'decisions' ? 'approved' : 'actual'
       };
@@ -1065,7 +1070,7 @@ class Component extends DCLogic {
         dotStyle: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + (unread ? '#B9471B' : 'transparent') + ';',
         rowTitleStyle: 'flex: 1 1 240px; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: ' + (unread ? '700' : '500') + ';',
         cardStyle: 'text-align: left; cursor: pointer; width: 100%; background: ' + (unread ? '#FFFFFF' : '#FAFBF7') + '; border: 1px solid ' + (unread ? '#C9D8EA' : '#E4E5DE') + '; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: #171717;',
-        open: function () { var sn = Object.assign({}, self.state.seen); sn[d.id] = true; self.setState({ seen: sn, filing: d.id }); }
+        open: function () { var sn = Object.assign({}, self.state.seen); sn[d.id] = true; self.setState({ seen: sn, filing: f.t }); }
       };
     });
     var countType = function (t) { return feedDefs.filter(function (d) { return (t === 'all' || d.key === t) && (!st.watchOnly || isWatched(d)); }).length; };
