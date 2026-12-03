@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.21 0.006 285.885);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --brand: oklch(0.546 0.245 262.881);
+}
+
+.dark {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --brand: oklch(0.707 0.165 254.624);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-brand: var(--brand);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11";
+  }
+}
+
+/* The guidelines document, rendered from the engine's view. */
+.doc {
+  @apply text-[14.5px] leading-7 text-foreground/90;
+}
+.doc h1 {
+  @apply mt-2 mb-4 text-2xl font-semibold tracking-tight text-foreground;
+}
+.doc h2 {
+  @apply mt-10 mb-3 border-t pt-8 text-xl font-semibold tracking-tight text-foreground;
+}
+.doc h3 {
+  @apply mt-8 mb-2 text-base font-semibold text-foreground;
+}
+.doc h4 {
+  @apply mt-6 mb-2 text-sm font-semibold text-foreground;
+}
+.doc h1,
+.doc h2,
+.doc h3,
+.doc h4 {
+  scroll-margin-top: 80px;
+}
+.doc p {
+  @apply my-3 text-muted-foreground;
+}
+.doc ul,
+.doc ol {
+  @apply my-3 ml-5 list-disc space-y-1 text-muted-foreground;
+}
+.doc ol {
+  @apply list-decimal;
+}
+.doc blockquote {
+  @apply my-4 rounded-r-md border-l-2 border-amber-400 bg-amber-50 px-4 py-2 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100;
+}
+.doc code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[12.5px] text-foreground;
+}
+.doc pre {
+  @apply my-4 overflow-x-auto rounded-lg border bg-muted/50 p-4 font-mono text-xs;
+}
+.doc .tablewrap {
+  @apply my-5 overflow-x-auto rounded-lg border;
+}
+.doc table {
+  @apply w-full border-separate border-spacing-0 text-[13px];
+}
+.doc caption {
+  @apply border-b bg-muted/40 px-3 py-2 text-left text-sm font-medium text-foreground;
+}
+.doc th {
+  @apply bg-muted/40 px-3 py-2 text-left text-xs font-medium text-muted-foreground;
+}
+.doc td {
+  @apply border-t px-3 py-2 align-top;
+}
+.doc td.val {
+  @apply bg-blue-50 font-medium whitespace-nowrap text-blue-700 dark:bg-blue-950/40 dark:text-blue-300;
+}
+.doc tr.hit td {
+  @apply bg-emerald-50/70 dark:bg-emerald-950/30;
+}
+.doc .rules {
+  @apply my-4 overflow-hidden rounded-lg border;
+}
+.doc .rules .r {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-t px-3 py-2 text-[13px] first:border-t-0;
+}
+.doc .rules .src {
+  @apply font-mono text-[11.5px] break-all text-muted-foreground;
+}
+.doc .rules .out {
+  @apply text-right font-medium tabular-nums;
+}
+.doc .pill {
+  @apply ml-1.5 inline-flex h-5 items-center rounded-md px-1.5 text-[11px] font-medium;
+}
+.doc .pill.good {
+  @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300;
+}
+.doc .pill.bad {
+  @apply bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300;
+}
+.doc .pill.warn {
+  @apply bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300;
+}
