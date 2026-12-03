@@ -86,7 +86,7 @@ Everything that differs between insurers is in `manifest.json`:
 | `rateWatch.customer` | The insurer the app is for. `companies`: upper-case parts of its SERFF filing company names (a filing belongs to it when the company name contains one). `groups`: its NAIC group codes. Optional `product` (must appear in the product name) and `program` (the label on Competitors). |
 | `rateWatch.competitors` | The same fields for each competitor. The team can hide these and add more in the app; the app saves only those changes, so removing or renaming one here takes effect. |
 | `rateWatch.market.typeOfInsurance` | SERFF type-of-insurance patterns (SQL `LIKE`), for example `["04.0%"]` for homeowners. |
-| `rateWatch.market.productInclude`, `productExclude` | Optional patterns on the product name, for example `"renters\|condo"` to leave those out. |
+| `rateWatch.market.productInclude`, `productExclude` | Optional patterns on the product name, for example `"renters\|condo"` to leave those out. They apply to every filing, Florida's included. |
 | `rateWatch.market.since`, `trendsFrom` | The first submission date fetched, and the first year the trend charts show. |
 | `rateWatch.market.florida` | Optional `{ "subTypeOfInsurance": "<pattern>" }`. Florida files under its own sub-types rather than the NAIC codes; name the Florida sub-type (for example `"^homeowners multi-peril$"`) to include its filings. |
 | `rateWatch.market.label`, `searchHint`, `namePlaceholder` | Wording: "\<label> rate filings", the hint and example name in the add-a-competitor search. |

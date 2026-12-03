@@ -25,15 +25,20 @@ def _q(value):
     return str(value).replace("'", "''")
 
 
-def market_where():
-    """The line of business: type of insurance, product name patterns and the start date."""
-    toi = " or ".join(f"f.type_of_insurance like '{_q(t)}'" for t in MARKET["typeOfInsurance"])
-    parts = [f"({toi})", f"f.submission_date>='{_q(SINCE)}'"]
+def _product_filters():
+    """The product name patterns, which apply to every source, Florida's included."""
+    parts = []
     if MARKET.get("productInclude"):
         parts.append(f"f.insurance_product_name ~* '{_q(MARKET['productInclude'])}'")
     if MARKET.get("productExclude"):
         parts.append(f"coalesce(f.insurance_product_name,'') !~* '{_q(MARKET['productExclude'])}'")
-    return " and ".join(parts)
+    return parts
+
+
+def market_where():
+    """The line of business: type of insurance, product name patterns and the start date."""
+    toi = " or ".join(f"f.type_of_insurance like '{_q(t)}'" for t in MARKET["typeOfInsurance"])
+    return " and ".join([f"({toi})", f"f.submission_date>='{_q(SINCE)}'"] + _product_filters())
 
 
 def florida_where():
@@ -42,8 +47,8 @@ def florida_where():
     fl = MARKET.get("florida")
     if not fl:
         return None
-    return (f"f.state='FL' and f.submission_date>='{_q(SINCE)}' "
-            f"and f.sub_type_of_insurance ~* '{_q(fl['subTypeOfInsurance'])}'")
+    return " and ".join(["f.state='FL'", f"f.submission_date>='{_q(SINCE)}'",
+                         f"f.sub_type_of_insurance ~* '{_q(fl['subTypeOfInsurance'])}'"] + _product_filters())
 
 
 def where_for(roster):
