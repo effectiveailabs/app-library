@@ -1,0 +1,9 @@
+body{margin:0;background:#F6F7F2}
+a{color:#1C5CAB}a:hover{color:#0D366B}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #1C5CAB;outline-offset:2px}
+table{border-collapse:separate;border-spacing:4px}
+.map-state{cursor:pointer;outline:none;transition:filter .1s}
+.map-state:hover{filter:brightness(0.9);stroke:#171717;stroke-width:1.5px}
+.map-label{font-size:12.5px;font-weight:650;font-family:Inter,system-ui,sans-serif}
+.map-days{font-size:13px;font-weight:500}

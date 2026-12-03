@@ -1,0 +1,59 @@
+{
+  "id": "app-competitive-rate-watch",
+  "title": "Competitive Rate Watch",
+  "description": "Competitors' rate filings in every state: what changed, the big picture against you, and each competitor's moves.",
+  "icon": "📈",
+  "rateWatch": {
+    "org": "REPLACE_ME",
+    "tagline": "Your competitors' rate filings, all 50 states + DC",
+    "customer": {
+      "name": "REPLACE_ME",
+      "companies": ["REPLACE_ME"],
+      "groups": [],
+      "program": ""
+    },
+    "competitors": [
+      {
+        "name": "REPLACE_ME",
+        "companies": ["REPLACE_ME"],
+        "groups": [],
+        "program": ""
+      }
+    ],
+    "market": {
+      "label": "",
+      "since": "2020-01-01",
+      "trendsFrom": 2021,
+      "typeOfInsurance": ["REPLACE_ME"],
+      "productInclude": "",
+      "productExclude": "",
+      "florida": null,
+      "searchHint": "filing companies in this line",
+      "namePlaceholder": "Acme Mutual"
+    }
+  },
+  "effectiveCapabilityBindings": {
+    "emailRecipients": []
+  },
+  "agentName": "general-agent",
+  "hasUi": true,
+  "runtime": {
+    "kind": "cloudflare_worker",
+    "language": "python",
+    "entrypoint": "worker/app_backend.py"
+  },
+  "sequence": [
+    {
+      "type": "send",
+      "message": {
+        "type": "text",
+        "text": "Welcome! Ask me about your competitors' rate filings."
+      }
+    }
+  ],
+  "effectiveCapabilities": [
+    "emails:send",
+    "serff:view",
+    "users:view"
+  ]
+}
