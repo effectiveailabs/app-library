@@ -4,7 +4,7 @@ Watch one insurer's competitors' rate filings in every state and tell the team w
 
 The insurer, its competitors, the line of business and who gets emails are all set in one file, `manifest.json`, so the same code serves any insurer and any line.
 
-![What changed since your last visit, with sample filings from fictional carriers](images/what-changed.png)
+![Recent changes, with sample filings from fictional carriers](images/what-changed.png)
 
 | Big picture | Insurer vs. competitors |
 | --- | --- |
@@ -20,7 +20,7 @@ The screenshots show the synthetic sample data: every company, filing and number
 - **Big picture:** a map and tables of competitor rate changes by state and year, the insurer's rate level against each competitor's, and how long regulators take to decide.
 - **Competitors:** each competitor's program, states, latest change and total change since the first year shown. The team can hide a competitor or add one found by searching SERFF.
 - **Inside 0% filings:** a read-only agent reads the documents of each new 0% filing and saves what changed inside it (factors, discounts, rules), keeping only items whose quote it finds in the named file.
-- **Emails:** a daily email with each change and a monthly summary, to the team's list. **Export to Excel** downloads every filing.
+- **Emails:** a daily email with each change and a monthly summary, to the team's list. **Export** downloads every filing as an Excel file.
 
 ## Run the sample
 
