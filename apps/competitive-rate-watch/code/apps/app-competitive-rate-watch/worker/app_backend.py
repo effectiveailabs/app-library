@@ -414,8 +414,12 @@ async def _rerun_after_roster_change(app, user_id):
     run = await _latest_run(app)
     if run and run["status"] == "running":
         return
-    await _set_setting(app, "roster_rerun", "0")
-    await _start_refresh(app, user_id, auto_publish=True)
+    # Claim the rerun in one statement: of two requests arriving together, only one starts it.
+    claimed = _rows(await app.DB.prepare(
+        "UPDATE settings SET value = '0' WHERE key = 'roster_rerun' AND value = '1' RETURNING key"
+    ).all())
+    if claimed:
+        await _start_refresh(app, user_id, auto_publish=True)
 
 
 async def _start_refresh(app, user_id, auto_publish=False):
