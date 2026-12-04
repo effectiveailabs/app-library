@@ -55,6 +55,9 @@ export class RateWatch extends Base {
       (this as unknown as { _m: unknown })._m = null;
       this.forceUpdate();
     }
+    // A panel is open: the page behind it must not scroll.
+    const panelOpen = Boolean(this.state.filing || this.state.alertsOpen || this.state.rosterOpen);
+    document.body.style.overflow = panelOpen ? 'hidden' : '';
     const changed: Prefs = {};
     for (const key of PREF_KEYS) {
       if (this.state[key] !== prevState[key]) changed[key] = this.state[key];

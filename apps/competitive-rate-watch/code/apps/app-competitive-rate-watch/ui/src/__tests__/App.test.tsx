@@ -127,7 +127,7 @@ test('shows the change feed under the configured customer and title', async () =
       <App />
     </QueryClientProvider>,
   );
-  expect(await screen.findByText('What changed since your last visit')).toBeInTheDocument();
+  expect(await screen.findByText('Recent changes')).toBeInTheDocument();
   expect(screen.getByText(/Updated Nov 15/)).toBeInTheDocument();
   expect(screen.getByText('Acme Rate Watch')).toBeInTheDocument();
   // The customer's own context on each change, from brands[0] and the configured start year.

@@ -24,55 +24,29 @@ table{border-collapse:separate;border-spacing:4px}
 </helmet>
 <div style="min-height: 100vh; background: #F6F7F2; color: #171717; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5DE"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="width: 36px; height: 36px; border-radius: 9px; background: #0D366B; display: flex; align-items: center; justify-content: center">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5DE"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; column-gap: 28px; align-items: stretch; min-height: 56px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 28px; height: 28px; border-radius: 7px; background: #0D366B; display: flex; align-items: center; justify-content: center">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>
 </div>
-<div style="display: flex; flex-direction: column">
-<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">{{appTitle}}</span>
-<span style="font-size: 12px; color: #5B5E57">{{tagline}}</span>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.01em">{{appName}}</span>
+<sc-if value="{{isDemo}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #5B5E57; background: #F1F2EC; border-radius: 999px; padding: 1px 8px">Demo</span></sc-if>
 </div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #3F423C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #1BAF7A"></span>{{updatedLine}}</span>
-<button onClick="{{openAlerts}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
-Email updates</button>
-<button onClick="{{exportToast}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>
-Export to Excel</button>
-</div>
-</div></header>
-
-<nav aria-label="Views" style="background: #FFFFFF; border-bottom: 1px solid #E4E5DE"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px">
+<nav aria-label="Views" style="display: flex; gap: 20px; align-items: stretch">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}<sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #B9471B; border-radius: 999px; padding: 1px 7px">{{t.badge}}</span></sc-if></button>
 </sc-for>
-</div></nav>
-
-<sc-if value="{{showFilters}}" hint-placeholder-val="{{ false }}">
-<div style="background: #FFFFFF; border-bottom: 1px solid #E4E5DE"><div style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">Competitor
-<select value="{{fComp}}" onChange="{{setFComp}}" style="{{compSelStyle}}">
-<sc-for list="{{compOpts}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.label}}</option></sc-for>
-</select>
-</label>
-<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">State
-<select value="{{fState}}" onChange="{{setFState}}" style="{{stateSelStyle}}">
-<sc-for list="{{stateOpts}}" as="o" hint-placeholder-count="53"><option value="{{o.v}}">{{o.label}}</option></sc-for>
-</select>
-</label>
-<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">Years
-<select value="{{fYears}}" onChange="{{setFYears}}" style="{{yearSelStyle}}">
-<sc-for list="{{yearOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for>
-</select>
-</label>
-<sc-if value="{{filtersOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearFilters}}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; font-size: 13px; cursor: pointer">Clear filters</button></sc-if>
-<span style="font-size: 12px; color: #5B5E57; margin-left: auto">{{filterNote}}</span>
+</nav>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57; margin-right: 6px"><span style="width: 7px; height: 7px; border-radius: 999px; background: #1BAF7A"></span>{{updatedLine}}</span>
+<button onClick="{{openAlerts}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #D7D9D0; background: #FFFFFF; color: #171717; font-weight: 500; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+Email updates</button>
+<button onClick="{{exportToast}}" style="min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #D7D9D0; background: #FFFFFF; color: #171717; font-weight: 500; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg>
+Export</button>
 </div>
-</div>
-</sc-if>
+</div></header>
 
 <main style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 20px">
 
@@ -88,7 +62,7 @@ Export to Excel</button>
 <section aria-label="What changed" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-end">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px">What changed since your last visit</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px">Recent changes</h2>
 <span style="font-size: 13px; color: #5B5E57; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">{{feedSubtitle}}<sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button onClick="{{markAllRead}}" style="background: transparent; border: 0; padding: 0; min-height: 24px; cursor: pointer; font-size: 13px; color: #1C5CAB; text-decoration: underline">Mark all as read</button></sc-if></span>
 </div>
 </div>
@@ -120,9 +94,9 @@ Export to Excel</button>
 
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <section aria-label="How you get told" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">How you get told</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">Email updates</h2>
 <span style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C5CAB" style="flex: none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span><strong>{{recipCountLabel}}</strong><br><span style="color: #5B5E57">{{recipSummary}}</span></span></span>
-<button onClick="{{openAlerts}}" style="min-height: 44px; border-radius: 8px; border: 1px solid #0D366B; background: #0D366B; color: #FFFFFF; font-weight: 600; cursor: pointer">Manage emails</button>
+<button onClick="{{openAlerts}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer">Choose who gets emails</button>
 </section>
 
 </div>
@@ -131,14 +105,33 @@ Export to Excel</button>
 
 <sc-if value="{{isOverview}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px">
-<span style="color: #5B5E57">On this page:</span>
-<button onClick="{{jumpMap}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline">Where rates are moving</button>
-<span aria-hidden="true" style="color: #9A9C94">·</span>
-<button onClick="{{jumpTrends}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline">{{youName}} vs. competitors</button>
-<span aria-hidden="true" style="color: #9A9C94">·</span>
-<button onClick="{{jumpApprovals}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline">Waiting on regulators</button>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between">
+<div role="group" aria-label="Filters" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">Competitor
+<select value="{{fComp}}" onChange="{{setFComp}}" style="{{compSelStyle}}">
+<sc-for list="{{compOpts}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select>
+</label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">State
+<select value="{{fState}}" onChange="{{setFState}}" style="{{stateSelStyle}}">
+<sc-for list="{{stateOpts}}" as="o" hint-placeholder-count="53"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select>
+</label>
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57">Years
+<select value="{{fYears}}" onChange="{{setFYears}}" style="{{yearSelStyle}}">
+<sc-for list="{{yearOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select>
+</label>
+<sc-if value="{{filtersOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearFilters}}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; font-size: 13px; cursor: pointer">Clear filters</button></sc-if>
+<sc-if value="{{filtersOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5B5E57">{{filterNote}}</span></sc-if>
+</div>
+<nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px">
+<span style="color: #5B5E57">Jump to</span>
+<button onClick="{{jumpMap}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB">Map</button>
+<button onClick="{{jumpTrends}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB">{{youName}} vs. competitors</button>
+<button onClick="{{jumpApprovals}}" style="background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB">Waiting on regulators</button>
 </nav>
+</div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 
@@ -336,8 +329,8 @@ Export to Excel</button>
 <span style="font-size: 13px; color: #5B5E57">{{compareHint}}</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F423C">
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #2A78D6"></span>{{youName}}</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #EB6834"></span>Competitor average</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #171717"></span>{{youName}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #A9ABA2"></span>Competitor average</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{compare}}" as="s" hint-placeholder-count="8">
@@ -418,17 +411,17 @@ All competitors</button>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <section aria-label="Average change by year" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Average change by year</h3>
-<div style="display: flex; align-items: flex-end; gap: 10px; height: 140px; border-bottom: 1px solid #D7D9D0; padding: 0 4px">
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 140px; border-bottom: 1px solid #D7D9D0; padding: 0 2px">
 <sc-for list="{{prof.years}}" as="py" hint-placeholder-count="6">
-<div title="{{py.tip}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
-<span style="font-size: 11px; font-weight: 600">{{py.label}}</span>
+<div title="{{py.tip}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+<span style="font-size: 10px; font-weight: 600; white-space: nowrap; letter-spacing: -0.02em">{{py.label}}</span>
 <span style="{{py.barStyle}}"></span>
 </div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 10px; padding: 0 4px">
+<div style="display: flex; gap: 6px; padding: 0 2px">
 <sc-for list="{{prof.years}}" as="py" hint-placeholder-count="6">
-<span style="flex: 1; text-align: center; font-size: 11px; color: #5B5E57">{{py.year}}</span>
+<span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 11px; color: #5B5E57">{{py.year}}</span>
 </sc-for>
 </div>
 </section>
@@ -463,7 +456,7 @@ All competitors</button>
 <table style="min-width: 860px; width: 100%; border-spacing: 0">
 <thead>
 <tr style="text-align: left; font-size: 12px; color: #5B5E57">
-<th scope="col" style="padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600">Competitor</th>
+<th scope="col" style="padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600">Company</th>
 <th scope="col" style="padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600">Program</th>
 <th scope="col" style="padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600; text-align: right">States</th>
 <th scope="col" style="padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600">Latest change</th>
@@ -474,7 +467,7 @@ All competitors</button>
 <tbody>
 <sc-for list="{{competitors}}" as="c" hint-placeholder-count="8">
 <tr style="{{c.rowStyle}}">
-<th scope="row" style="padding: 8px 10px; border-bottom: 1px solid #ECEDE7; text-align: left; font-weight: 600"><button onClick="{{c.open}}" style="min-height: 40px; background: transparent; border: 0; padding: 0; cursor: pointer; font-weight: 600; font-size: 14px; color: #1C5CAB; text-decoration: underline; text-align: left">{{c.name}}</button></th>
+<th scope="row" style="padding: 8px 10px; border-bottom: 1px solid #ECEDE7; text-align: left; font-weight: 600"><button onClick="{{c.open}}" style="min-height: 40px; background: transparent; border: 0; padding: 0; cursor: pointer; font-weight: 600; font-size: 14px; color: #1C5CAB; text-decoration: underline; text-align: left">{{c.name}}</button><sc-if value="{{c.isYou}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; font-size: 11px; font-weight: 600; color: #0D366B; background: #D6E6FA; border-radius: 999px; padding: 1px 8px">You</span></sc-if></th>
 <td style="padding: 12px 10px; border-bottom: 1px solid #ECEDE7"><span style="{{c.programStyle}}">{{c.program}}</span></td>
 <td style="padding: 12px 10px; border-bottom: 1px solid #ECEDE7; text-align: right">{{c.states}}</td>
 <td style="padding: 12px 10px; border-bottom: 1px solid #ECEDE7; font-size: 13px">{{c.latest}}</td>
@@ -505,7 +498,7 @@ All competitors</button>
 <span style="font-size: 13px; color: #5B5E57">Longest wait first. Click one to open the filing.</span>
 </div>
 <sc-for list="{{pending}}" as="pd" hint-placeholder-count="5">
-<button onClick="{{pd.open}}" style="text-align: left; min-height: 56px; background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 10px 14px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 150px 72px; gap: 12px; align-items: center; color: #171717">
+<button onClick="{{pd.open}}" style="text-align: left; min-height: 56px; background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 10px 14px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 150px 96px; gap: 12px; align-items: center; color: #171717">
 <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600">{{pd.who}}</span><span style="font-size: 12px; color: #5B5E57">{{pd.where}}</span></span>
 <span style="display: flex; align-items: center; gap: 8px"><span style="{{pd.barStyle}}"></span><span style="font-size: 12px; white-space: nowrap">{{pd.days}}</span></span>
 <span style="{{pd.changeStyle}}">{{pd.change}}</span>
@@ -584,7 +577,7 @@ All competitors</button>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <div style="background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B5E57">Overall change</span><span style="{{filing.changeBig}}">{{filing.change}}</span></div>
-<div style="background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B5E57">Their data supported</span><span style="font-weight: 600; font-size: 16px">{{filing.indicated}}</span></div>
+<div style="background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B5E57">Indicated change</span><span style="font-weight: 600; font-size: 16px">{{filing.indicated}}</span></div>
 </div>
 <div style="background: #F1F2EC; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #171717">{{filing.you}}</div>
 <sc-if value="{{filing.hasInside}}" hint-placeholder-val="{{ false }}">
@@ -794,7 +787,7 @@ Ask about this filing</button></sc-if>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { seen: {}, feedType: 'all', watchOnly: false, watchC: {}, watchS: {}, alertsOpen: false, digest: 'monthly', rules: { r1: true, r2: true, r3: true, r4: false, r5: false }, channels: { email: true, slack: false, teams: false }, tab: 'changes', cell: 'TX-' + new Date().getFullYear(), filing: null, toast: null, inclZero: false, fComp: 'all', fState: 'all', fYears: 'all', measure: 'change', hint: true, hover: null, decisions: {}, view: 'map', rowsBy: 'state', mapYear: new Date().getFullYear(), comp: null, mapHover: null };
+    this.state = { seen: {}, feedType: 'all', watchOnly: false, watchC: {}, watchS: {}, alertsOpen: false, digest: 'monthly', rules: { r1: true, r2: true, r3: true, r4: false, r5: false }, channels: { email: true, slack: false, teams: false }, tab: 'changes', cell: '', filing: null, toast: null, inclZero: false, fComp: 'all', fState: 'all', fYears: 'all', measure: 'change', hint: true, hover: null, decisions: {}, view: 'map', rowsBy: 'state', mapYear: new Date().getFullYear(), comp: null, mapHover: null };
   }
 
   pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; }
@@ -981,7 +974,7 @@ class Component extends DCLogic {
     var dateTagText = function (k) { return k === 'r' ? 'Requested date' : k === 'n' ? 'No date' : k === 'o' ? 'On approval' : 'Actual date'; };
     var dateTagKind = function (k) { return k === 'r' ? 'requested' : k === 'n' ? 'review' : 'actual'; };
     var NOTE_LABEL = { closed: 'Program closed', 'new': 'New program', none: 'No % stated' };
-    var changeText = function (f) { return f.v === null ? (NOTE_LABEL[f.note] || (f.bk === 'w' ? 'Withdrawn' : f.s === 'FL' ? 'Not listed yet' : '—')) : self.pct(f.v); };
+    var changeText = function (f) { return f.v === null ? (NOTE_LABEL[f.note] || (f.bk === 'w' ? 'Withdrawn' : f.s === 'FL' ? 'Not listed yet' : 'No % stated')) : self.pct(f.v); };
     var noteText = function (f) {
       if (f.v !== null || f.s !== 'FL') { return ''; }
       if (f.note === 'closed') { return 'The company is closing this program in Florida, so there is no rate change.'; }
@@ -1036,12 +1029,12 @@ class Component extends DCLogic {
       if (zero) { parts.push('Overall impact is 0.0%, but it is a rate filing, so individual factors may have moved.'); }
       if (noteText(f)) { parts.push(noteText(f)); }
       if (f.src === 3) { parts.push('Read from the company’s memo; Florida hasn’t finished its review.'); } else if (f.src) { parts.push('Read from Florida’s review sheet.'); }
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { parts.push('Their data supported ' + self.pct(f.iv) + '.'); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { parts.push('Indicated change ' + self.pct(f.iv) + '.'); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { parts.push('Individual policies move ' + self.pct(f.mn) + ' to ' + self.pct(f.mx) + '.'); }
       if (f.ph) { parts.push(commas(f.ph) + ' policyholders.'); }
       parts.push(dateLabel(f) + '.');
       var facts = [];
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { facts.push({ k: 'Their data supported', v: self.pct(f.iv) }); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { facts.push({ k: 'Indicated change', v: self.pct(f.iv) }); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { facts.push({ k: 'Range', v: self.pct(f.mn) + ' to ' + self.pct(f.mx) }); }
       if (f.ph) { facts.push({ k: 'Policyholders', v: commas(f.ph) }); }
       facts.push({ k: f.kind === 'r' ? 'Requested for' : 'Effective', v: f.en && f.kind !== 'n' ? fmtDate(f.en) : 'not listed' });
@@ -1130,7 +1123,7 @@ class Component extends DCLogic {
     });
     var factsLine = function (f) {
       var out = [];
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && f.v !== 0) { out.push('Their data supported ' + self.pct(f.iv)); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && f.v !== 0) { out.push('Indicated change ' + self.pct(f.iv)); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { out.push('policies move ' + self.pct(f.mn) + ' to ' + self.pct(f.mx)); }
       if (f.ph) { out.push(commas(f.ph) + ' policyholders'); }
       if (f.en && f.kind !== 'n') { out.push((f.kind === 'r' ? 'requested for ' : 'effective ') + fmtDate(f.en)); }
@@ -1289,11 +1282,11 @@ class Component extends DCLogic {
         diff: diff.map(function (d) { var neg = /^[−-]/.test(d[3]); var pos = /^\+/.test(d[3]); return { what: d[0], before: d[1], after: d[2], change: d[3], src: d[4], changeStyle: 'text-align: right; font-weight: 700; white-space: nowrap; font-size: 12px; color: ' + (pos ? '#B9471B' : neg ? '#1C5CAB' : '#3F423C') + ';' }; }),
         indicated: fd.iv === null ? 'Not listed' : self.pct(fd.iv), changes: notes, sources: (fd.s === 'FL' ? ['Florida filing record · ' + fd.t].concat(fd.src === 3 ? ['Company explanatory memo'] : fd.src ? ['Florida review sheet (Redbook)'] : []) : ['SERFF filing summary · ' + fd.t].concat(fd.z ? [] : ['Rate and rule schedule'])).concat(fd.z ? fd.z.items.map(function (r) { return r[4]; }).filter(function (x, i, a) { return x !== 'SERFF filing summary' && a.indexOf(x) === i; }) : []),
         timeline: [
-          ['Filed', fmtDate(fd.sd), true],
-          [fd.bk === 'p' ? 'Decision' : 'Decision: ' + statusLabel(fd), fd.bk === 'p' ? 'Waiting' : fmtDate(fd.dd), fd.bk !== 'p'],
-          ['Effective, new business', fd.en ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.en) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.en && fd.en <= TODAY],
-          ['Effective, renewals', fd.er ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.er) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.er && fd.er <= TODAY]
-        ].map(function (t) {
+          ['Filed', fmtDate(fd.sd), true, fd.sd],
+          [fd.bk === 'p' ? 'Decision' : 'Decision: ' + statusLabel(fd), fd.bk === 'p' ? 'Waiting' : fmtDate(fd.dd), fd.bk !== 'p', fd.bk === 'p' ? null : fd.dd],
+          ['Effective, new business', fd.en ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.en) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.en && fd.en <= TODAY, fd.en],
+          ['Effective, renewals', fd.er ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.er) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.er && fd.er <= TODAY, fd.er]
+        ].map(function (t, i) { t.push(i); return t; }).sort(function (a, b) { var ka = a[3] || '9999', kb = b[3] || '9999'; return ka < kb ? -1 : ka > kb ? 1 : a[4] - b[4]; }).map(function (t) {
           return { label: t[0], date: t[1], dot: 'width: 12px; height: 12px; margin-top: 4px; border-radius: 999px; box-sizing: border-box; ' + (t[2] ? 'background: #1C5CAB; border: 2px solid #1C5CAB;' : 'background: #FFFFFF; border: 2px dashed #9A9C94;') };
         })
       };
@@ -1326,7 +1319,7 @@ class Component extends DCLogic {
       var on = st.tab === t[0];
       return {
         label: t[1], hasBadge: (t[0] === 'review' && openReviews > 0) || (t[0] === 'changes' && unreadCount > 0), badge: String(t[0] === 'changes' ? unreadCount : openReviews),
-        style: 'min-height: 48px; padding: 0 14px; border: 0; border-bottom: 3px solid ' + (on ? '#0D366B' : 'transparent') + '; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: ' + (on ? '#0D366B' : '#3F423C') + '; display: flex; align-items: center;',
+        style: 'min-height: 56px; padding: 0; border: 0; border-top: 2px solid transparent; border-bottom: 2px solid ' + (on ? '#0D366B' : 'transparent') + '; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: ' + (on ? '#0D366B' : '#3F423C') + '; display: flex; align-items: center;',
         pick: function () { self.setState({ tab: t[0], hover: null }); }
       };
     });
@@ -1391,7 +1384,7 @@ class Component extends DCLogic {
     };
     var compound = function (vals) { var x = 1; vals.forEach(function (c) { x *= 1 + c / 100; }); return (x - 1) * 100; };
 
-    var palette = { you: '#2A78D6', c1: '#EB6834', c2: '#1BAF7A', c3: '#EDA100' };
+    var palette = { you: '#171717', c1: '#7A5AC8', c2: '#1BAF7A', c3: '#EDA100', avg: '#A9ABA2' };
     var brandCount = {};
     CS.forEach(function (f) { brandCount[f.brand] = (brandCount[f.brand] || 0) + 1; });
     var lineBrands = st.fComp !== 'all' ? [st.fComp] : Object.keys(brandCount).sort(function (a, b) { return brandCount[b] - brandCount[a]; }).slice(0, 3);
@@ -1469,7 +1462,7 @@ class Component extends DCLogic {
       var w = function (v, col) { return 'height: 12px; border-radius: 0 4px 4px 0; background: ' + col + '; width: ' + Math.max(0, Math.round(v / cmpMax * 100)) + '%; min-width: 4px;'; };
       return {
         state: c[0], you: signed(c[1]), mkt: signed(c[2]),
-        youStyle: w(c[1], palette.you), mktStyle: w(c[2], palette.c1),
+        youStyle: w(c[1], palette.you), mktStyle: w(c[2], palette.avg),
         gap: gap === 0 ? 'Same as competitors' : Math.abs(gap) + (Math.abs(gap) === 1 ? ' pt ' : ' pts ') + (gap > 0 ? 'more' : 'less'),
         gapStyle: 'font-size: 13px; font-weight: 600; text-align: right; color: #171717;'
       };
@@ -1503,12 +1496,12 @@ class Component extends DCLogic {
     var competitors = infos.map(function (c) {
       var isYou = c.name === YOU;
       return {
-        name: c.name, program: c.prod, programStyle: self.pill(isYou ? 'reference' : 'dedicated'), states: String(c.nStates),
+        name: c.name, isYou: isYou, program: c.prod, programStyle: self.pill(isYou ? 'reference' : 'dedicated'), states: String(c.nStates),
         latest: c.latest ? nameOf(c.latest.s) + ' ' + self.pct(c.latest.v) + ' · ' + (c.latest.kind === 'r' ? 'requested ' : '') + fmtMon(c.latest.en) : '—', cumulative: c.cum,
         open: function () { self.setState({ comp: c.name }); },
         rowStyle: isYou ? 'background: #EAF2FC;' : '',
         trendAria: c.name + ', average rate change by year, ' + allYears[0] + ' to ' + NOW_Y + ': ' + c.means.map(function (v) { return v === null ? 'none' : self.pct(v); }).join(', '),
-        bars: c.means.map(function (v) { return bar(v, isYou ? palette.you : '#EB6834'); })
+        bars: c.means.map(function (v) { return bar(v, '#EB6834'); })
       };
     });
 
@@ -1542,7 +1535,7 @@ class Component extends DCLogic {
         }),
         years: profC.means.map(function (v, i) {
           var h = v === null ? 2 : Math.max(4, Math.round(Math.abs(v) / maxMean * 100));
-          var col = v === null ? '#D7D9D0' : v < 0 ? '#1C5CAB' : (isYouP ? '#2A78D6' : '#EB6834');
+          var col = v === null ? '#D7D9D0' : v < 0 ? '#1C5CAB' : '#EB6834';
           return { year: String(allYears[i]), label: v === null ? '—' : self.pct(v), tip: allYears[i] + ': ' + (v === null ? 'no rate change' : self.pct(v) + ' average'), barStyle: 'width: 70%; max-width: 36px; height: ' + h + 'px; border-radius: 4px 4px 0 0; background: ' + col + ';' };
         }),
         filings: profC.pool.slice().sort(function (x, y) { return x.sd < y.sd ? 1 : -1; }).slice(0, 8).map(function (f) {
@@ -1609,7 +1602,7 @@ class Component extends DCLogic {
       filterNote: filtersOn ? CF.length + ' filings match' : 'Filters apply to everything on this page',
       hasFeedRows: feed.length > 0,
       isChanges: st.tab === 'changes', feed: feed, feedEmpty: feed.length === 0, feedFilters: feedFilters,
-      feedSubtitle: unreadCount ? unreadCount + ' new since ' + fmtDay(SINCE) : 'You’re all caught up',
+      feedSubtitle: unreadCount ? unreadCount + ' new since ' + fmtDay(SINCE) : 'Nothing new since your last visit',
       updatedLine: 'Updated ' + fmtDay(TODAY) + (META.cadence ? ' · ' + META.cadence : META.next ? ' · next update ' + fmtDay(META.next) : ''),
       hasUnread: unreadCount > 0, markAllRead: function () { var sn = {}; feedDefs.forEach(function (d) { sn[d.id] = true; }); self.setState({ seen: sn }); },
       watchOnly: st.watchOnly ? 'true' : 'false', watchStarFill: st.watchOnly ? 'currentColor' : 'none',
@@ -1664,19 +1657,19 @@ class Component extends DCLogic {
       zeroNote: inclZero ? 'Averages include 0% filings.' : 'Averages leave out 0% filings.',
       zeroToggle: inclZero ? 'Leave them out' : 'Include them', toggleZero: function () { self.setState({ inclZero: !self.state.inclZero }); },
       flNote: 'Florida: ' + flRead + ' overall changes read from the state’s review sheets' + (flMemo ? ', ' + flMemo + ' from company memos while the state reviews them' : '') + (flBlank ? ', ' + flBlank + ' not listed yet' : '') + '. Yearly rate certifications are left out.',
-      cellTitle: 'Filings behind ' + (isCompCell ? cellParts[0] : nameOf(cellParts[0])) + ', ' + cellParts[1],
-      cellSummary: cellPool.length === 0 ? 'No rate filing took effect this year' : (cellMean === null ? 'No overall change' : 'Average ' + self.pct(cellMean)) + ' · ' + (cellPool.length > CAP ? 'showing ' + CAP + ' of ' + cellPool.length : cellPool.length + (cellPool.length === 1 ? ' filing' : ' filings')),
-      cellFilings: cellFilings, hasCellFilings: cellFilings.length > 0, noCellFilings: cellFilings.length === 0,
+      cellTitle: !st.cell ? 'Click a state to see the filings behind its number' : 'Filings behind ' + (isCompCell ? cellParts[0] : nameOf(cellParts[0])) + ', ' + cellParts[1],
+      cellSummary: !st.cell ? '' : cellPool.length === 0 ? 'No rate filing took effect this year' : (cellMean === null ? 'No overall change' : 'Average ' + self.pct(cellMean)) + ' · ' + (cellPool.length > CAP ? 'showing ' + CAP + ' of ' + cellPool.length : cellPool.length + (cellPool.length === 1 ? ' filing' : ' filings')),
+      cellFilings: cellFilings, hasCellFilings: cellFilings.length > 0, noCellFilings: !!st.cell && cellFilings.length === 0,
       series: series, gridLines: gridLines, xLabels: xLabels, hitZones: hitZones, hasHover: hasHover,
       hoverX: hasHover ? xAt(hov).toFixed(1) : '0', hoverYear: hasHover ? String(xYears[hov]) : '', hoverPoints: hoverPoints, tipRows: tipRows, tipStyle: tipStyle,
       clearHover: function () { self.setState({ hover: null }); },
       trendHint: 'Rate level, with ' + baseYear + ' set to 100. A line at 126 means rates are up 26% since ' + baseYear + ', averaged across the states each company files in. Hover a year for the numbers.',
       trendAria: 'Line chart of cumulative rate level for ' + YOU + ' and competitors, ' + baseYear + ' to ' + years[years.length - 1],
-      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in the ' + cmpStates.length + ' busiest states' : ''),
+      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : ''),
       compare: compare, noCompare: compare.length === 0, competitors: competitors,
       pending: pending, noPending: pending.length === 0, approvalDays: approvalDays,
       reviews: reviews, reviewLeft: openReviews ? openReviews + ' to answer · about 2 minutes' : 'All answered',
-      appTitle: CFG.title || 'Rate Watch', tagline: CFG.tagline || '', youName: YOU, sinceYear: SINCE_Y, trendsFrom: String(FROM_Y),
+      appTitle: CFG.title || 'Rate Watch', appName: (CFG.title || 'Rate Watch').replace(/\s*\(demo\)\s*$/i, ''), isDemo: /\(demo\)\s*$/i.test(CFG.title || ''), tagline: CFG.tagline || '', youName: YOU, sinceYear: SINCE_Y, trendsFrom: String(FROM_Y),
       searchHint: CFG.searchHint || 'filing companies', namePlaceholder: CFG.namePlaceholder || 'Acme Mutual',
       emailPlaceholder: CFG.emailPlaceholder || 'name@company.com',
       hasFiling: !!fData, filing: filing, closeFiling: function () { self.setState({ filing: null }); }

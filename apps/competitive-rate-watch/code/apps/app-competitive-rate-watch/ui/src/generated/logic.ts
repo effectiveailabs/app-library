@@ -5,7 +5,7 @@ export const mockupMethods = (Base) => class extends Base {
 
   constructor(props) {
     super(props);
-    this.state = { seen: {}, feedType: 'all', watchOnly: false, watchC: {}, watchS: {}, alertsOpen: false, digest: 'monthly', rules: { r1: true, r2: true, r3: true, r4: false, r5: false }, channels: { email: true, slack: false, teams: false }, tab: 'changes', cell: 'TX-' + new Date().getFullYear(), filing: null, toast: null, inclZero: false, fComp: 'all', fState: 'all', fYears: 'all', measure: 'change', hint: true, hover: null, decisions: {}, view: 'map', rowsBy: 'state', mapYear: new Date().getFullYear(), comp: null, mapHover: null };
+    this.state = { seen: {}, feedType: 'all', watchOnly: false, watchC: {}, watchS: {}, alertsOpen: false, digest: 'monthly', rules: { r1: true, r2: true, r3: true, r4: false, r5: false }, channels: { email: true, slack: false, teams: false }, tab: 'changes', cell: '', filing: null, toast: null, inclZero: false, fComp: 'all', fState: 'all', fYears: 'all', measure: 'change', hint: true, hover: null, decisions: {}, view: 'map', rowsBy: 'state', mapYear: new Date().getFullYear(), comp: null, mapHover: null };
   }
 
   pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; }
@@ -192,7 +192,7 @@ export const mockupMethods = (Base) => class extends Base {
     var dateTagText = function (k) { return k === 'r' ? 'Requested date' : k === 'n' ? 'No date' : k === 'o' ? 'On approval' : 'Actual date'; };
     var dateTagKind = function (k) { return k === 'r' ? 'requested' : k === 'n' ? 'review' : 'actual'; };
     var NOTE_LABEL = { closed: 'Program closed', 'new': 'New program', none: 'No % stated' };
-    var changeText = function (f) { return f.v === null ? (NOTE_LABEL[f.note] || (f.bk === 'w' ? 'Withdrawn' : f.s === 'FL' ? 'Not listed yet' : '—')) : self.pct(f.v); };
+    var changeText = function (f) { return f.v === null ? (NOTE_LABEL[f.note] || (f.bk === 'w' ? 'Withdrawn' : f.s === 'FL' ? 'Not listed yet' : 'No % stated')) : self.pct(f.v); };
     var noteText = function (f) {
       if (f.v !== null || f.s !== 'FL') { return ''; }
       if (f.note === 'closed') { return 'The company is closing this program in Florida, so there is no rate change.'; }
@@ -247,12 +247,12 @@ export const mockupMethods = (Base) => class extends Base {
       if (zero) { parts.push('Overall impact is 0.0%, but it is a rate filing, so individual factors may have moved.'); }
       if (noteText(f)) { parts.push(noteText(f)); }
       if (f.src === 3) { parts.push('Read from the company’s memo; Florida hasn’t finished its review.'); } else if (f.src) { parts.push('Read from Florida’s review sheet.'); }
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { parts.push('Their data supported ' + self.pct(f.iv) + '.'); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { parts.push('Indicated change ' + self.pct(f.iv) + '.'); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { parts.push('Individual policies move ' + self.pct(f.mn) + ' to ' + self.pct(f.mx) + '.'); }
       if (f.ph) { parts.push(commas(f.ph) + ' policyholders.'); }
       parts.push(dateLabel(f) + '.');
       var facts = [];
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { facts.push({ k: 'Their data supported', v: self.pct(f.iv) }); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && !zero) { facts.push({ k: 'Indicated change', v: self.pct(f.iv) }); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { facts.push({ k: 'Range', v: self.pct(f.mn) + ' to ' + self.pct(f.mx) }); }
       if (f.ph) { facts.push({ k: 'Policyholders', v: commas(f.ph) }); }
       facts.push({ k: f.kind === 'r' ? 'Requested for' : 'Effective', v: f.en && f.kind !== 'n' ? fmtDate(f.en) : 'not listed' });
@@ -341,7 +341,7 @@ export const mockupMethods = (Base) => class extends Base {
     });
     var factsLine = function (f) {
       var out = [];
-      if (f.iv !== null && f.iv !== 0 && f.v !== null && f.v !== 0) { out.push('Their data supported ' + self.pct(f.iv)); }
+      if (f.iv !== null && f.iv !== 0 && f.v !== null && f.v !== 0) { out.push('Indicated change ' + self.pct(f.iv)); }
       if (f.mn !== null && f.mx !== null && (f.mn !== 0 || f.mx !== 0)) { out.push('policies move ' + self.pct(f.mn) + ' to ' + self.pct(f.mx)); }
       if (f.ph) { out.push(commas(f.ph) + ' policyholders'); }
       if (f.en && f.kind !== 'n') { out.push((f.kind === 'r' ? 'requested for ' : 'effective ') + fmtDate(f.en)); }
@@ -500,11 +500,11 @@ export const mockupMethods = (Base) => class extends Base {
         diff: diff.map(function (d) { var neg = /^[−-]/.test(d[3]); var pos = /^\+/.test(d[3]); return { what: d[0], before: d[1], after: d[2], change: d[3], src: d[4], changeStyle: 'text-align: right; font-weight: 700; white-space: nowrap; font-size: 12px; color: ' + (pos ? '#B9471B' : neg ? '#1C5CAB' : '#3F423C') + ';' }; }),
         indicated: fd.iv === null ? 'Not listed' : self.pct(fd.iv), changes: notes, sources: (fd.s === 'FL' ? ['Florida filing record · ' + fd.t].concat(fd.src === 3 ? ['Company explanatory memo'] : fd.src ? ['Florida review sheet (Redbook)'] : []) : ['SERFF filing summary · ' + fd.t].concat(fd.z ? [] : ['Rate and rule schedule'])).concat(fd.z ? fd.z.items.map(function (r) { return r[4]; }).filter(function (x, i, a) { return x !== 'SERFF filing summary' && a.indexOf(x) === i; }) : []),
         timeline: [
-          ['Filed', fmtDate(fd.sd), true],
-          [fd.bk === 'p' ? 'Decision' : 'Decision: ' + statusLabel(fd), fd.bk === 'p' ? 'Waiting' : fmtDate(fd.dd), fd.bk !== 'p'],
-          ['Effective, new business', fd.en ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.en) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.en && fd.en <= TODAY],
-          ['Effective, renewals', fd.er ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.er) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.er && fd.er <= TODAY]
-        ].map(function (t) {
+          ['Filed', fmtDate(fd.sd), true, fd.sd],
+          [fd.bk === 'p' ? 'Decision' : 'Decision: ' + statusLabel(fd), fd.bk === 'p' ? 'Waiting' : fmtDate(fd.dd), fd.bk !== 'p', fd.bk === 'p' ? null : fd.dd],
+          ['Effective, new business', fd.en ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.en) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.en && fd.en <= TODAY, fd.en],
+          ['Effective, renewals', fd.er ? (fd.kind === 'r' ? 'Requested ' : '') + fmtDate(fd.er) : 'Not listed', (fd.kind === 'a' || fd.kind === 'o') && !!fd.er && fd.er <= TODAY, fd.er]
+        ].map(function (t, i) { t.push(i); return t; }).sort(function (a, b) { var ka = a[3] || '9999', kb = b[3] || '9999'; return ka < kb ? -1 : ka > kb ? 1 : a[4] - b[4]; }).map(function (t) {
           return { label: t[0], date: t[1], dot: 'width: 12px; height: 12px; margin-top: 4px; border-radius: 999px; box-sizing: border-box; ' + (t[2] ? 'background: #1C5CAB; border: 2px solid #1C5CAB;' : 'background: #FFFFFF; border: 2px dashed #9A9C94;') };
         })
       };
@@ -537,7 +537,7 @@ export const mockupMethods = (Base) => class extends Base {
       var on = st.tab === t[0];
       return {
         label: t[1], hasBadge: (t[0] === 'review' && openReviews > 0) || (t[0] === 'changes' && unreadCount > 0), badge: String(t[0] === 'changes' ? unreadCount : openReviews),
-        style: 'min-height: 48px; padding: 0 14px; border: 0; border-bottom: 3px solid ' + (on ? '#0D366B' : 'transparent') + '; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: ' + (on ? '#0D366B' : '#3F423C') + '; display: flex; align-items: center;',
+        style: 'min-height: 56px; padding: 0; border: 0; border-top: 2px solid transparent; border-bottom: 2px solid ' + (on ? '#0D366B' : 'transparent') + '; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: ' + (on ? '#0D366B' : '#3F423C') + '; display: flex; align-items: center;',
         pick: function () { self.setState({ tab: t[0], hover: null }); }
       };
     });
@@ -602,7 +602,7 @@ export const mockupMethods = (Base) => class extends Base {
     };
     var compound = function (vals) { var x = 1; vals.forEach(function (c) { x *= 1 + c / 100; }); return (x - 1) * 100; };
 
-    var palette = { you: '#2A78D6', c1: '#EB6834', c2: '#1BAF7A', c3: '#EDA100' };
+    var palette = { you: '#171717', c1: '#7A5AC8', c2: '#1BAF7A', c3: '#EDA100', avg: '#A9ABA2' };
     var brandCount = {};
     CS.forEach(function (f) { brandCount[f.brand] = (brandCount[f.brand] || 0) + 1; });
     var lineBrands = st.fComp !== 'all' ? [st.fComp] : Object.keys(brandCount).sort(function (a, b) { return brandCount[b] - brandCount[a]; }).slice(0, 3);
@@ -680,7 +680,7 @@ export const mockupMethods = (Base) => class extends Base {
       var w = function (v, col) { return 'height: 12px; border-radius: 0 4px 4px 0; background: ' + col + '; width: ' + Math.max(0, Math.round(v / cmpMax * 100)) + '%; min-width: 4px;'; };
       return {
         state: c[0], you: signed(c[1]), mkt: signed(c[2]),
-        youStyle: w(c[1], palette.you), mktStyle: w(c[2], palette.c1),
+        youStyle: w(c[1], palette.you), mktStyle: w(c[2], palette.avg),
         gap: gap === 0 ? 'Same as competitors' : Math.abs(gap) + (Math.abs(gap) === 1 ? ' pt ' : ' pts ') + (gap > 0 ? 'more' : 'less'),
         gapStyle: 'font-size: 13px; font-weight: 600; text-align: right; color: #171717;'
       };
@@ -714,12 +714,12 @@ export const mockupMethods = (Base) => class extends Base {
     var competitors = infos.map(function (c) {
       var isYou = c.name === YOU;
       return {
-        name: c.name, program: c.prod, programStyle: self.pill(isYou ? 'reference' : 'dedicated'), states: String(c.nStates),
+        name: c.name, isYou: isYou, program: c.prod, programStyle: self.pill(isYou ? 'reference' : 'dedicated'), states: String(c.nStates),
         latest: c.latest ? nameOf(c.latest.s) + ' ' + self.pct(c.latest.v) + ' · ' + (c.latest.kind === 'r' ? 'requested ' : '') + fmtMon(c.latest.en) : '—', cumulative: c.cum,
         open: function () { self.setState({ comp: c.name }); },
         rowStyle: isYou ? 'background: #EAF2FC;' : '',
         trendAria: c.name + ', average rate change by year, ' + allYears[0] + ' to ' + NOW_Y + ': ' + c.means.map(function (v) { return v === null ? 'none' : self.pct(v); }).join(', '),
-        bars: c.means.map(function (v) { return bar(v, isYou ? palette.you : '#EB6834'); })
+        bars: c.means.map(function (v) { return bar(v, '#EB6834'); })
       };
     });
 
@@ -753,7 +753,7 @@ export const mockupMethods = (Base) => class extends Base {
         }),
         years: profC.means.map(function (v, i) {
           var h = v === null ? 2 : Math.max(4, Math.round(Math.abs(v) / maxMean * 100));
-          var col = v === null ? '#D7D9D0' : v < 0 ? '#1C5CAB' : (isYouP ? '#2A78D6' : '#EB6834');
+          var col = v === null ? '#D7D9D0' : v < 0 ? '#1C5CAB' : '#EB6834';
           return { year: String(allYears[i]), label: v === null ? '—' : self.pct(v), tip: allYears[i] + ': ' + (v === null ? 'no rate change' : self.pct(v) + ' average'), barStyle: 'width: 70%; max-width: 36px; height: ' + h + 'px; border-radius: 4px 4px 0 0; background: ' + col + ';' };
         }),
         filings: profC.pool.slice().sort(function (x, y) { return x.sd < y.sd ? 1 : -1; }).slice(0, 8).map(function (f) {
@@ -820,7 +820,7 @@ export const mockupMethods = (Base) => class extends Base {
       filterNote: filtersOn ? CF.length + ' filings match' : 'Filters apply to everything on this page',
       hasFeedRows: feed.length > 0,
       isChanges: st.tab === 'changes', feed: feed, feedEmpty: feed.length === 0, feedFilters: feedFilters,
-      feedSubtitle: unreadCount ? unreadCount + ' new since ' + fmtDay(SINCE) : 'You’re all caught up',
+      feedSubtitle: unreadCount ? unreadCount + ' new since ' + fmtDay(SINCE) : 'Nothing new since your last visit',
       updatedLine: 'Updated ' + fmtDay(TODAY) + (META.cadence ? ' · ' + META.cadence : META.next ? ' · next update ' + fmtDay(META.next) : ''),
       hasUnread: unreadCount > 0, markAllRead: function () { var sn = {}; feedDefs.forEach(function (d) { sn[d.id] = true; }); self.setState({ seen: sn }); },
       watchOnly: st.watchOnly ? 'true' : 'false', watchStarFill: st.watchOnly ? 'currentColor' : 'none',
@@ -875,19 +875,19 @@ export const mockupMethods = (Base) => class extends Base {
       zeroNote: inclZero ? 'Averages include 0% filings.' : 'Averages leave out 0% filings.',
       zeroToggle: inclZero ? 'Leave them out' : 'Include them', toggleZero: function () { self.setState({ inclZero: !self.state.inclZero }); },
       flNote: 'Florida: ' + flRead + ' overall changes read from the state’s review sheets' + (flMemo ? ', ' + flMemo + ' from company memos while the state reviews them' : '') + (flBlank ? ', ' + flBlank + ' not listed yet' : '') + '. Yearly rate certifications are left out.',
-      cellTitle: 'Filings behind ' + (isCompCell ? cellParts[0] : nameOf(cellParts[0])) + ', ' + cellParts[1],
-      cellSummary: cellPool.length === 0 ? 'No rate filing took effect this year' : (cellMean === null ? 'No overall change' : 'Average ' + self.pct(cellMean)) + ' · ' + (cellPool.length > CAP ? 'showing ' + CAP + ' of ' + cellPool.length : cellPool.length + (cellPool.length === 1 ? ' filing' : ' filings')),
-      cellFilings: cellFilings, hasCellFilings: cellFilings.length > 0, noCellFilings: cellFilings.length === 0,
+      cellTitle: !st.cell ? 'Click a state to see the filings behind its number' : 'Filings behind ' + (isCompCell ? cellParts[0] : nameOf(cellParts[0])) + ', ' + cellParts[1],
+      cellSummary: !st.cell ? '' : cellPool.length === 0 ? 'No rate filing took effect this year' : (cellMean === null ? 'No overall change' : 'Average ' + self.pct(cellMean)) + ' · ' + (cellPool.length > CAP ? 'showing ' + CAP + ' of ' + cellPool.length : cellPool.length + (cellPool.length === 1 ? ' filing' : ' filings')),
+      cellFilings: cellFilings, hasCellFilings: cellFilings.length > 0, noCellFilings: !!st.cell && cellFilings.length === 0,
       series: series, gridLines: gridLines, xLabels: xLabels, hitZones: hitZones, hasHover: hasHover,
       hoverX: hasHover ? xAt(hov).toFixed(1) : '0', hoverYear: hasHover ? String(xYears[hov]) : '', hoverPoints: hoverPoints, tipRows: tipRows, tipStyle: tipStyle,
       clearHover: function () { self.setState({ hover: null }); },
       trendHint: 'Rate level, with ' + baseYear + ' set to 100. A line at 126 means rates are up 26% since ' + baseYear + ', averaged across the states each company files in. Hover a year for the numbers.',
       trendAria: 'Line chart of cumulative rate level for ' + YOU + ' and competitors, ' + baseYear + ' to ' + years[years.length - 1],
-      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in the ' + cmpStates.length + ' busiest states' : ''),
+      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : ''),
       compare: compare, noCompare: compare.length === 0, competitors: competitors,
       pending: pending, noPending: pending.length === 0, approvalDays: approvalDays,
       reviews: reviews, reviewLeft: openReviews ? openReviews + ' to answer · about 2 minutes' : 'All answered',
-      appTitle: CFG.title || 'Rate Watch', tagline: CFG.tagline || '', youName: YOU, sinceYear: SINCE_Y, trendsFrom: String(FROM_Y),
+      appTitle: CFG.title || 'Rate Watch', appName: (CFG.title || 'Rate Watch').replace(/\s*\(demo\)\s*$/i, ''), isDemo: /\(demo\)\s*$/i.test(CFG.title || ''), tagline: CFG.tagline || '', youName: YOU, sinceYear: SINCE_Y, trendsFrom: String(FROM_Y),
       searchHint: CFG.searchHint || 'filing companies', namePlaceholder: CFG.namePlaceholder || 'Acme Mutual',
       emailPlaceholder: CFG.emailPlaceholder || 'name@company.com',
       hasFiling: !!fData, filing: filing, closeFiling: function () { self.setState({ filing: null }); }
