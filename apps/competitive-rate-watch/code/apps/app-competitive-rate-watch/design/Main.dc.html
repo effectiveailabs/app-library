@@ -1015,11 +1015,16 @@ class Component extends DCLogic {
     var CF = CS.filter(yearOK);
     var HF = H.filter(function (f) { return counted(f) && stateOK(f.s) && yearOK(f); });
 
-    var evType = function (f) { return f.sd >= SINCE ? 'filings' : (f.dd && f.dd >= SINCE) ? 'decisions' : 'dates'; };
-    var feedDefs = C.filter(function (f) {
-      return f.sd >= SINCE || (f.dd && f.dd >= SINCE) || (f.kind === 'a' && f.en && f.en >= SINCE && f.en <= TODAY);
-    }).map(function (f) {
-      var et = evType(f);
+    // One entry per change inside the window: a filing submitted, decided and taking effect in it
+    // appears three times, and each entry is read on its own (its id is tracking number + change).
+    var feedEvents = [];
+    C.forEach(function (f) {
+      if (f.sd >= SINCE) { feedEvents.push([f, 'filings']); }
+      if (f.dd && f.dd >= SINCE && f.dd <= TODAY) { feedEvents.push([f, 'decisions']); }
+      if (f.kind === 'a' && f.bk === 'd' && f.en && f.en >= SINCE && f.en <= TODAY) { feedEvents.push([f, 'dates']); }
+    });
+    var feedDefs = feedEvents.map(function (ev) {
+      var f = ev[0], et = ev[1];
       var zero = f.v === 0;
       var when = et === 'filings' ? f.sd : et === 'decisions' ? f.dd : f.en;
       var where = nameOf(f.s);
@@ -1043,7 +1048,7 @@ class Component extends DCLogic {
       var note = zero ? (f.z ? f.z.h : 'Overall 0%, but it is a rate filing. Individual factors may have moved.') : (f.v === null ? (noteText(f) || 'SERFF doesn’t list the overall change.') : '');
       return {
         facts: facts, note: note,
-        id: f.t, f: f, key: zero ? 'hidden' : et, whenRaw: when, when: fmtDay(when), title: title, what: parts.join(' '),
+        id: f.t + ':' + et, f: f, key: zero ? 'hidden' : et, whenRaw: when, when: fmtDay(when), title: title, what: parts.join(' '),
         type: zero ? (f.z ? f.z.label : '0% overall') : et === 'filings' ? 'New rate filing' : et === 'decisions' ? 'Decision' : 'Now in effect',
         kind: zero ? 'review' : et === 'filings' ? 'requested' : et === 'decisions' ? 'approved' : 'actual'
       };
@@ -1065,7 +1070,7 @@ class Component extends DCLogic {
         dotStyle: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + (unread ? '#B9471B' : 'transparent') + ';',
         rowTitleStyle: 'flex: 1 1 240px; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: ' + (unread ? '700' : '500') + ';',
         cardStyle: 'text-align: left; cursor: pointer; width: 100%; background: ' + (unread ? '#FFFFFF' : '#FAFBF7') + '; border: 1px solid ' + (unread ? '#C9D8EA' : '#E4E5DE') + '; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: #171717;',
-        open: function () { var sn = Object.assign({}, self.state.seen); sn[d.id] = true; self.setState({ seen: sn, filing: d.id }); }
+        open: function () { var sn = Object.assign({}, self.state.seen); sn[d.id] = true; self.setState({ seen: sn, filing: f.t }); }
       };
     });
     var countType = function (t) { return feedDefs.filter(function (d) { return (t === 'all' || d.key === t) && (!st.watchOnly || isWatched(d)); }).length; };
@@ -1364,17 +1369,25 @@ class Component extends DCLogic {
     var filtersOn = st.fComp !== 'all' || st.fState !== 'all' || st.fYears !== 'all';
 
     var footprint = function (b) { var seen = {}; F.forEach(function (f) { if (f.b === b && stateOK(f.s)) { seen[f.s] = true; } }); return Object.keys(seen); };
+    // Average change per company, state and year, summed once per render.
+    var bsy = {};
+    F.forEach(function (f) { if (valued(f)) { var k = f.b + '|' + f.s + '|' + f.y; var c = bsy[k] || (bsy[k] = [0, 0]); c[0] += f.v; c[1] += 1; } });
+    // A company's rate level after each year: compounded within each state, then averaged across
+    // the states it files in (a state with no change that year keeps its level).
+    var levels = function (b, ys, fp) {
+      var out = ys.map(function () { return 0; });
+      fp.forEach(function (s) {
+        var x = 1;
+        ys.forEach(function (y, i) { var c = bsy[b + '|' + s + '|' + y]; if (c) { x *= 1 + c[0] / c[1] / 100; } out[i] += x; });
+      });
+      return out.map(function (v) { return v / fp.length; });
+    };
+    // Year-over-year changes of that level, so the chart's line ends at the averaged level.
     var yearly = function (b) {
       var fp = footprint(b);
       if (!fp.length) { return null; }
-      return years.map(function (y) { return footMean(b, y, fp, stateOK); });
-    };
-    var footMean = function (b, y, fp, ok) {
-      var sum = {}, n = {};
-      F.forEach(function (f) { if (f.b === b && f.y === y && ok(f.s) && valued(f)) { sum[f.s] = (sum[f.s] || 0) + f.v; n[f.s] = (n[f.s] || 0) + 1; } });
-      var t = 0;
-      Object.keys(sum).forEach(function (s) { t += sum[s] / n[s]; });
-      return t / fp.length;
+      var lv = levels(b, years, fp);
+      return lv.map(function (v, i) { return (v / (i ? lv[i - 1] : 1) - 1) * 100; });
     };
     var compound = function (vals) { var x = 1; vals.forEach(function (c) { x *= 1 + c / 100; }); return (x - 1) * 100; };
 
@@ -1472,8 +1485,8 @@ class Component extends DCLogic {
       var seen = {}; F.forEach(function (f) { if (f.b === bi) { seen[f.s] = true; } });
       var n = Object.keys(seen).length;
       if (!n) { return null; }
-      var fpAll = Object.keys(seen);
-      return compound(allYears.map(function (y) { return footMean(bi, y, fpAll, function () { return true; }); }));
+      var lv = levels(bi, allYears, Object.keys(seen));
+      return (lv[lv.length - 1] - 1) * 100;
     };
     var PROG = CFG.programs || {};
     var brandInfo = function (b) {

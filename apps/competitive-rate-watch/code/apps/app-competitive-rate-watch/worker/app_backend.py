@@ -1,4 +1,5 @@
 import json
+import secrets
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
@@ -146,9 +147,15 @@ async def _notify_core(app, body):
             report.append({"to": email, "status": "skipped", "detail": "email not on the allowed list"})
             continue
         if kind == "monthly":
-            if not person["monthly"] or not monthly:
+            if not person["monthly"]:
                 continue
-            mail, items = monthly_email({}, monthly, last_monthly, end), [key(e) for e in monthly]
+            # Each person's monthly window moves on only once their summary got through, so a failed
+            # summary goes out again (with anything newer) on the next monthly send.
+            start = str(body.get("start") or await _setting(app, f"last_monthly:{email}", "") or last_monthly)
+            changes = monthly_changes(evts, known, start, end)
+            if not changes:
+                continue
+            mail, items = monthly_email({}, changes, start, end), [key(e) for e in changes]
         else:
             if not person["daily"]:
                 continue
@@ -170,6 +177,8 @@ async def _notify_core(app, body):
         ok, detail = await _send_email(app, to, {**mail, "subject": subject})
         status = "sent" if ok else "failed"
         report.append({**entry, "status": status, "detail": detail})
+        if kind == "monthly":
+            await _set_setting(app, f"last_monthly:{email}", end if ok else start)
         log_items = items if kind == "instant" else [",".join(items)[:2000]]
         for item in log_items:
             await app.DB.prepare(
@@ -251,6 +260,7 @@ async def fetch(request, app):
         return _json({"ok": True, "appId": app.APP_ID, "userId": user_id})
 
     if path == "/api/dataset" and method == "GET":
+        await _rerun_after_roster_change(app, user_id)
         text = await _read_dataset(app)
         if not text:
             return _json({"error": "No data loaded yet"}, status=404)
@@ -287,6 +297,9 @@ async def fetch(request, app):
             run = await _latest_run(app)
             if not run or run["status"] != "running":
                 await _start_refresh(app, user_id, auto_publish=True)
+            else:
+                # The running refresh read the competitor list when it began; refresh again after it.
+                await _set_setting(app, "roster_rerun", "1")
             payload["refreshStarted"] = True
         return _json(payload, status=status)
 
@@ -310,6 +323,7 @@ async def fetch(request, app):
     if path == "/api/admin/status" and method == "GET":
         if user_id not in await _admin_ids(app):
             return _json({"admin": False})
+        await _rerun_after_roster_change(app, user_id)
         versions = _rows(await app.DB.prepare(
             "SELECT id, created_at, bytes, filings, data_date FROM dataset_versions ORDER BY created_at DESC LIMIT 5"
         ).all())
@@ -392,8 +406,25 @@ async def _latest_run(app):
     return run
 
 
+async def _rerun_after_roster_change(app, user_id):
+    """Start the refresh owed to a competitor list change made while another refresh was running.
+    A refresh job cannot start jobs itself, so the next request after it ends does."""
+    if await _setting(app, "roster_rerun", "0") != "1":
+        return
+    run = await _latest_run(app)
+    if run and run["status"] == "running":
+        return
+    # Claim the rerun in one statement: of two requests arriving together, only one starts it.
+    claimed = _rows(await app.DB.prepare(
+        "UPDATE settings SET value = '0' WHERE key = 'roster_rerun' AND value = '1' RETURNING key"
+    ).all())
+    if claimed:
+        await _start_refresh(app, user_id, auto_publish=True)
+
+
 async def _start_refresh(app, user_id, auto_publish=False):
-    run_id = "run-" + _now().replace(":", "").replace("-", "")
+    # The suffix keeps two refreshes started in the same second apart.
+    run_id = "run-" + _now().replace(":", "").replace("-", "") + "-" + secrets.token_hex(3)
     await app.DB.prepare(
         "INSERT INTO refresh_runs (id, started_at, status, started_by) VALUES (?, ?, 'running', ?)"
     ).bind(run_id, _now(), user_id).run()
@@ -401,10 +432,19 @@ async def _start_refresh(app, user_id, auto_publish=False):
     return {"ok": True, "runId": run_id, "attempt": str(attempt)}
 
 
+SEND_MODES = ("none", "instant", "monthly")
+
+
 async def _publish(app, user_id, send):
-    if send not in ("none", "instant", "monthly"):
+    if send not in SEND_MODES:
         return 400, {"error": "send must be none, instant or monthly"}
+    # A refresh held for review keeps the send mode the agent asked for (the monthly run's summary),
+    # so approving it from the admin panel does not drop the monthly email.
+    held = await _setting(app, "held_send", "none")
+    if held in SEND_MODES and SEND_MODES.index(held) > SEND_MODES.index(send):
+        send = held
     result = await R.publish_staged(app)
+    await _set_setting(app, "held_send", "none")
     await app.DB.prepare(
         "INSERT OR REPLACE INTO dataset_versions (id, created_at, created_by, bytes, filings, data_date) "
         "VALUES (?, ?, ?, ?, ?, ?)"
@@ -495,6 +535,12 @@ async def call_tool(name, args, app, identity):
         if not run or run["status"] not in ("staged", "awaiting review"):
             return {"error": "Nothing is staged to publish", "refresh": run}
         if await _setting(app, "review", "1") == "1":
+            send = args.get("send", "none")
+            if send not in SEND_MODES:
+                return {"error": "send must be none, instant or monthly"}
+            held = await _setting(app, "held_send", "none")
+            if held not in SEND_MODES or SEND_MODES.index(send) > SEND_MODES.index(held):
+                await _set_setting(app, "held_send", send)
             await app.DB.prepare("UPDATE refresh_runs SET status = 'awaiting review' WHERE id = ?").bind(run["id"]).run()
             return {"ok": True, "awaitingReview": True,
                     "message": "Staged for review. A dataset admin publishes it from the app."}

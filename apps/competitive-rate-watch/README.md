@@ -36,7 +36,7 @@ pnpm demo
 
 Open the address it prints (by default `http://127.0.0.1:5173/teamapps/app-competitive-rate-watch/`). The sample's insurer is the fictional Acme Mutual, with three fictional competitors and about 190 made-up homeowners filings dated around today. You should see:
 
-- **What changed** lists about 20 changes: new filings, decisions, 0% filings and dates now in effect. Click a row to open the filing.
+- **What changed** lists about two dozen changes: new filings, decisions, 0% filings and dates now in effect. Each change to a filing is its own entry. Click a row to open the filing.
 - **Big picture** shows the competitor map for the current year, "Acme Mutual vs. competitors" with a rate-level line per company, and filings waiting on regulators.
 - **Competitors** lists the three competitors and Acme Mutual with their programs.
 - **Admin** (bottom left) opens the admin panel. **Run refresh** reports that the local sample has no SERFF access.
@@ -86,7 +86,7 @@ Everything that differs between insurers is in `manifest.json`:
 | `rateWatch.customer` | The insurer the app is for. `companies`: upper-case parts of its SERFF filing company names (a filing belongs to it when the company name contains one). `groups`: its NAIC group codes. Optional `product` (must appear in the product name) and `program` (the label on Competitors). |
 | `rateWatch.competitors` | The same fields for each competitor. The team can hide these and add more in the app; the app saves only those changes, so removing or renaming one here takes effect. |
 | `rateWatch.market.typeOfInsurance` | SERFF type-of-insurance patterns (SQL `LIKE`), for example `["04.0%"]` for homeowners. |
-| `rateWatch.market.productInclude`, `productExclude` | Optional patterns on the product name, for example `"renters\|condo"` to leave those out. |
+| `rateWatch.market.productInclude`, `productExclude` | Optional patterns on the product name, for example `"renters\|condo"` to leave those out. They apply to every filing, Florida's included. |
 | `rateWatch.market.since`, `trendsFrom` | The first submission date fetched, and the first year the trend charts show. |
 | `rateWatch.market.florida` | Optional `{ "subTypeOfInsurance": "<pattern>" }`. Florida files under its own sub-types rather than the NAIC codes; name the Florida sub-type (for example `"^homeowners multi-peril$"`) to include its filings. |
 | `rateWatch.market.label`, `searchHint`, `namePlaceholder` | Wording: "\<label> rate filings", the hint and example name in the add-a-competitor search. |
@@ -114,6 +114,6 @@ The [developer README](code/apps/app-competitive-rate-watch/README.md) covers th
 
 ## Verification and licenses
 
-Verified on December 3, 2026 with Node.js 24, pnpm 9.12 and Python 3.13. From the `ui` directory, `pnpm test` (20 tests) and `pnpm exec tsc` pass, and `pnpm demo` serves the screens shown above from the synthetic data through the shipped Python backend and migrations. The template was also deployed as an Apps v2 app on an Effective workspace with a homeowners setup of four carriers. A refresh pulled and published about 500 SERFF filings, and the screens, filing links and admin flow were checked there. `pnpm build` and `build-release.mjs` refuse the placeholder `manifest.json` by design. Not verified here: the scheduled refresh agent and email delivery to a team list.
+Verified on December 3, 2026 with Node.js 24, pnpm 9.12 and Python 3.13. From the `ui` directory, `pnpm test` (22 tests) and `pnpm exec tsc` pass, and `pnpm demo` serves the screens shown above from the synthetic data through the shipped Python backend and migrations. The template was also deployed as an Apps v2 app on an Effective workspace with a homeowners setup of four carriers. A refresh pulled and published about 500 SERFF filings, and the screens, filing links and admin flow were checked there. `pnpm build` and `build-release.mjs` refuse the placeholder `manifest.json` by design. Not verified here: the scheduled refresh agent and email delivery to a team list.
 
 The example source is MIT licensed. React, TanStack Query and Router, Tailwind CSS, Vite, ExcelJS and the other packages in `ui/package.json` are installed as separately licensed dependencies. The Effective Apps SDK and UI packages are installed from their published npm packages and retain their own terms. The Inter and Space Grotesk fonts are loaded from Google Fonts under the SIL Open Font License 1.1. This repository does not vendor dependency source or fonts.

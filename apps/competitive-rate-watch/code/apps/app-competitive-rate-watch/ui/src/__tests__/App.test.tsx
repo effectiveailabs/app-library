@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import { App } from '../App';
 
@@ -32,6 +32,32 @@ const dataset = {
       1,
       0,
     ],
+    // Filed, decided and in effect, all inside the feed window.
+    [
+      'RIVL-2',
+      'CA',
+      1,
+      'Personal Auto',
+      'Rate/Rule',
+      'd',
+      'Approved',
+      '2026-10-05',
+      '2026-11-01',
+      3.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      '2026-11-10',
+      '2026-11-10',
+      'a',
+      null,
+      null,
+      null,
+      1,
+      0,
+    ],
   ],
   z: {},
   meta: { today: '2026-11-15', since: '2026-10-01', next: '2026-12-01' },
@@ -50,12 +76,47 @@ const dataset = {
   },
 };
 
+// The dataset the mocked API returns; a test can swap it before rendering.
+let mockDataset: unknown = dataset;
+beforeEach(() => {
+  mockDataset = dataset;
+});
+
 vi.mock('../lib/api', () => ({
   apiFetch: async (path: string) =>
-    new Response(JSON.stringify(path === 'dataset' ? dataset : { prefs: {} }), {
+    new Response(JSON.stringify(path === 'dataset' ? mockDataset : { prefs: {} }), {
       headers: { 'content-type': 'application/json' },
     }),
 }));
+
+// One decided filing in the positional layout the refresh job publishes.
+function decided(t: string, state: string, change: number, effective: string) {
+  return [
+    t,
+    state,
+    1,
+    'Personal Auto',
+    'Rate/Rule',
+    'd',
+    'Approved',
+    '2024-01-10',
+    '2024-02-10',
+    change,
+    null,
+    null,
+    null,
+    null,
+    null,
+    effective,
+    effective,
+    'a',
+    null,
+    null,
+    null,
+    1,
+    0,
+  ];
+}
 
 test('shows the change feed under the configured customer and title', async () => {
   // Opened from an alert email link, so the filing panel shows the customer's own context.
@@ -77,4 +138,42 @@ test('shows the change feed under the configured customer and title', async () =
     'href',
     'https://acme.effectiveai.app/filing/RIVL-1',
   );
+});
+
+test('lists each change to a filing as its own entry, read separately', async () => {
+  window.history.pushState({}, '', '/');
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>,
+  );
+  expect(await screen.findByText('Rival Insurance filed +3.0% in California')).toBeInTheDocument();
+  expect(screen.getByText('California approved Rival Insurance +3.0%')).toBeInTheDocument();
+  expect(
+    screen.getByText('Rival Insurance’s California change is now in effect'),
+  ).toBeInTheDocument();
+  // RIVL-1: its decision and its effective date; RIVL-2: all three.
+  expect(screen.getByText(/5 new since/)).toBeInTheDocument();
+  fireEvent.click(screen.getByText('California approved Rival Insurance +3.0%'));
+  expect(screen.getByText(/4 new since/)).toBeInTheDocument();
+});
+
+test("averages each state's compounded change for the total since the first year", async () => {
+  // +10% in Texas in 2025 and +20% in Florida in 2026: the states average to +15%. Averaging each
+  // year across states first and then compounding would give +15.5% (shown as +16%).
+  mockDataset = {
+    ...dataset,
+    f: [decided('RIVL-10', 'TX', 10, '2025-06-01'), decided('RIVL-11', 'FL', 20, '2026-03-01')],
+  };
+  window.history.pushState({}, '', '/');
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Competitors' }));
+  expect(await screen.findByText('+15%')).toBeInTheDocument();
+  expect(screen.queryByText('+16%')).not.toBeInTheDocument();
 });
