@@ -92,7 +92,7 @@ def facts(f):
     """The same facts the app shows on each change, as one line."""
     out = []
     if f["iv"] not in (None, 0) and f["v"] not in (None, 0):
-        out.append(f"Their data supported {pct(f['iv'])}")
+        out.append(f"Indicated change {pct(f['iv'])}")
     if f["mn"] is not None and f["mx"] is not None and (f["mn"] or f["mx"]):
         out.append(f"policies move {pct(f['mn'])} to {pct(f['mx'])}")
     if f["ph"]:

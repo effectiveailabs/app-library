@@ -71,7 +71,6 @@ def public_config():
     label = market.get("label") or ""
     return {
         "title": CONFIG["title"],
-        "tagline": CONFIG.get("tagline") or "",
         "marketLabel": label,
         "sinceYear": market["since"][:4],
         "trendsFrom": market["trendsFrom"],

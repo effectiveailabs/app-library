@@ -4,7 +4,7 @@ Watch one insurer's competitors' rate filings in every state and tell the team w
 
 The insurer, its competitors, the line of business and who gets emails are all set in one file, `manifest.json`, so the same code serves any insurer and any line.
 
-![What changed since your last visit, with sample filings from fictional carriers](images/what-changed.png)
+![Recent changes, with sample filings from fictional carriers](images/what-changed.png)
 
 | Big picture | Insurer vs. competitors |
 | --- | --- |
@@ -20,7 +20,7 @@ The screenshots show the synthetic sample data: every company, filing and number
 - **Big picture:** a map and tables of competitor rate changes by state and year, the insurer's rate level against each competitor's, and how long regulators take to decide.
 - **Competitors:** each competitor's program, states, latest change and total change since the first year shown. The team can hide a competitor or add one found by searching SERFF.
 - **Inside 0% filings:** a read-only agent reads the documents of each new 0% filing and saves what changed inside it (factors, discounts, rules), keeping only items whose quote it finds in the named file.
-- **Emails:** a daily email with each change and a monthly summary, to the team's list. **Export to Excel** downloads every filing.
+- **Emails:** a daily email with each change and a monthly summary, to the team's list. **Export** downloads every filing as an Excel file.
 
 ## Run the sample
 
@@ -79,10 +79,9 @@ Everything that differs between insurers is in `manifest.json`:
 
 | Field | What it is |
 | --- | --- |
-| `title`, `description`, `icon` | The app's name (page header, browser tab, email subjects), its catalog card and icon. |
+| `title`, `description`, `icon` | The app's name (page header, browser tab, email subjects), its catalog card and icon. A title ending in `(demo)` shows in the header as the name with a Demo badge. |
 | `effectiveCapabilityBindings.emailRecipients` | The only addresses the app may email. The platform enforces this list; the team picks from it under **Email updates**. |
 | `rateWatch.org` | Your Effective organization's slug. Filing links go to `https://<org>.effectiveai.app/filing/<tracking number>` and emails link to `https://<org>--<app ID>.hub.effectiveai.app`. Set `rateWatch.filingUrl` (containing `{t}`) or `rateWatch.appUrl` to change them. |
-| `rateWatch.tagline` | The line under the title. |
 | `rateWatch.customer` | The insurer the app is for. `companies`: upper-case parts of its SERFF filing company names (a filing belongs to it when the company name contains one). `groups`: its NAIC group codes. Optional `product` (must appear in the product name) and `program` (the label on Competitors). |
 | `rateWatch.competitors` | The same fields for each competitor. The team can hide these and add more in the app; the app saves only those changes, so removing or renaming one here takes effect. |
 | `rateWatch.market.typeOfInsurance` | SERFF type-of-insurance patterns (SQL `LIKE`), for example `["04.0%"]` for homeowners. |

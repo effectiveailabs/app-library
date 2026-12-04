@@ -8,33 +8,45 @@ export function View({ v }: { v: any }) {
     <>
     <div style={css("min-height: 100vh; background: #F6F7F2; color: #171717; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums")}>
       <header style={css("background: #FFFFFF; border-bottom: 1px solid #E4E5DE")}>
-        <div style={css("max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between")}>
-          <div style={css("display: flex; align-items: center; gap: 12px")}>
-            <div style={css("width: 36px; height: 36px; border-radius: 9px; background: #0D366B; display: flex; align-items: center; justify-content: center")}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <div style={css("max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; column-gap: 28px; align-items: stretch; min-height: 56px")}>
+          <div style={css("display: flex; align-items: center; gap: 10px")}>
+            <div style={css("width: 28px; height: 28px; border-radius: 7px; background: #0D366B; display: flex; align-items: center; justify-content: center")}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 17l6-6 4 4 8-8">
                 </path>
                 <path d="M14 7h7v7">
                 </path>
               </svg>
             </div>
-            <div style={css("display: flex; flex-direction: column")}>
-              <span style={css("font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em")}>
-                {v.appTitle}
+            <span style={css("font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.01em")}>
+              {v.appName}
+            </span>
+            {truthy(v.isDemo) ? (<>
+              <span style={css("font-size: 11px; font-weight: 600; color: #5B5E57; background: #F1F2EC; border-radius: 999px; padding: 1px 8px")}>
+                {"Demo"}
               </span>
-              <span style={css("font-size: 12px; color: #5B5E57")}>
-                {v.tagline}
-              </span>
-            </div>
+            </>) : null}
           </div>
-          <div style={css("display: flex; flex-wrap: wrap; align-items: center; gap: 10px")}>
-            <span style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #3F423C")}>
-              <span style={css("width: 8px; height: 8px; border-radius: 999px; background: #1BAF7A")}>
+          <nav aria-label="Views" style={css("display: flex; gap: 20px; align-items: stretch")}>
+            {(v.tabs || []).map((t: any, t_i: number) => (<Fragment key={t_i}>
+              <button onClick={t.pick} style={css(t.style)}>
+                {t.label}
+                {truthy(t.hasBadge) ? (<>
+                  <span style={css("margin-left: 8px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #B9471B; border-radius: 999px; padding: 1px 7px")}>
+                    {t.badge}
+                  </span>
+                </>) : null}
+              </button>
+            </Fragment>))}
+          </nav>
+          <div style={css("margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0")}>
+            <span className="header-updated" style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57; margin-right: 6px")}>
+              <span style={css("width: 7px; height: 7px; border-radius: 999px; background: #1BAF7A")}>
               </span>
               {v.updatedLine}
             </span>
-            <button onClick={v.openAlerts} style={css("min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px")}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <button onClick={v.openAlerts} style={css("min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #D7D9D0; background: #FFFFFF; color: #171717; font-weight: 500; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px")}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9">
                 </path>
                 <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0">
@@ -42,8 +54,8 @@ export function View({ v }: { v: any }) {
               </svg>
               {" Email updates"}
             </button>
-            <button onClick={v.exportToast} style={css("min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px")}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <button onClick={v.exportToast} style={css("min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #D7D9D0; background: #FFFFFF; color: #171717; font-weight: 500; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px")}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12">
                 </path>
                 <path d="M7 10l5 5 5-5">
@@ -51,69 +63,11 @@ export function View({ v }: { v: any }) {
                 <path d="M4 21h16">
                 </path>
               </svg>
-              {" Export to Excel"}
+              {" Export"}
             </button>
           </div>
         </div>
       </header>
-      <nav aria-label="Views" style={css("background: #FFFFFF; border-bottom: 1px solid #E4E5DE")}>
-        <div style={css("max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px")}>
-          {(v.tabs || []).map((t: any, t_i: number) => (<Fragment key={t_i}>
-            <button onClick={t.pick} style={css(t.style)}>
-              {t.label}
-              {truthy(t.hasBadge) ? (<>
-                <span style={css("margin-left: 8px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #B9471B; border-radius: 999px; padding: 1px 7px")}>
-                  {t.badge}
-                </span>
-              </>) : null}
-            </button>
-          </Fragment>))}
-        </div>
-      </nav>
-      {truthy(v.showFilters) ? (<>
-        <div style={css("background: #FFFFFF; border-bottom: 1px solid #E4E5DE")}>
-          <div style={css("max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center")}>
-            <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
-              {"Competitor "}
-              <select value={v.fComp} onChange={v.setFComp} style={css(v.compSelStyle)}>
-                {(v.compOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
-                  <option value={o.v}>
-                    {o.label}
-                  </option>
-                </Fragment>))}
-              </select>
-            </label>
-            <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
-              {"State "}
-              <select value={v.fState} onChange={v.setFState} style={css(v.stateSelStyle)}>
-                {(v.stateOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
-                  <option value={o.v}>
-                    {o.label}
-                  </option>
-                </Fragment>))}
-              </select>
-            </label>
-            <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
-              {"Years "}
-              <select value={v.fYears} onChange={v.setFYears} style={css(v.yearSelStyle)}>
-                {(v.yearOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
-                  <option value={o.v}>
-                    {o.label}
-                  </option>
-                </Fragment>))}
-              </select>
-            </label>
-            {truthy(v.filtersOn) ? (<>
-              <button onClick={v.clearFilters} style={css("min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; font-size: 13px; cursor: pointer")}>
-                {"Clear filters"}
-              </button>
-            </>) : null}
-            <span style={css("font-size: 12px; color: #5B5E57; margin-left: auto")}>
-              {v.filterNote}
-            </span>
-          </div>
-        </div>
-      </>) : null}
       <main style={css("max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 20px")}>
         {truthy(v.showHint) ? (<>
           <div role="note" style={css("background: #EAF2FC; border: 1px solid #B7D3F6; border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between")}>
@@ -133,8 +87,8 @@ export function View({ v }: { v: any }) {
             <section aria-label="What changed" style={css("flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px")}>
               <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-end")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px")}>
-                    {"What changed since your last visit"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px")}>
+                    {"Recent changes"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57; display: flex; flex-wrap: wrap; gap: 10px; align-items: center")}>
                     {v.feedSubtitle}
@@ -171,8 +125,13 @@ export function View({ v }: { v: any }) {
                             {it.type}
                           </span>
                         </span>
-                        <span style={css(it.rowTitleStyle)}>
-                          {it.title}
+                        <span style={css("flex: 1 1 240px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px")}>
+                          <span style={css(it.rowTitleStyle)}>
+                            {it.title}
+                          </span>
+                          <span title={it.sub} style={css("flex: 0 1 auto; max-width: 280px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #5B5E57")}>
+                            {it.sub}
+                          </span>
                         </span>
                       </span>
                       <span style={css("flex: none; " + (it.changeRow || ""))}>
@@ -193,9 +152,9 @@ export function View({ v }: { v: any }) {
               </>) : null}
             </section>
             <div style={css("flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px")}>
-              <section aria-label="How you get told" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                  {"How you get told"}
+              <section aria-label="Email updates" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                  {"Email updates"}
                 </h2>
                 <span style={css("display: flex; gap: 10px; align-items: flex-start; font-size: 13px")}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C5CAB" style={css("flex: none")} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -214,35 +173,70 @@ export function View({ v }: { v: any }) {
                     </span>
                   </span>
                 </span>
-                <button onClick={v.openAlerts} style={css("min-height: 44px; border-radius: 8px; border: 1px solid #0D366B; background: #0D366B; color: #FFFFFF; font-weight: 600; cursor: pointer")}>
-                  {"Manage emails"}
-                </button>
               </section>
             </div>
           </div>
         </>) : null}
         {truthy(v.isOverview) ? (<>
           <div style={css("display: flex; flex-direction: column; gap: 20px")}>
-            <nav aria-label="On this page" style={css("display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px")}>
-              <span style={css("color: #5B5E57")}>
-                {"On this page:"}
-              </span>
-              <button onClick={v.jumpMap} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline")}>
-                {"Where rates are moving"}
-              </button>
-              <span aria-hidden="true" style={css("color: #9A9C94")}>
-                {"\u00b7"}
-              </span>
-              <button onClick={v.jumpTrends} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline")}>
-                {v.youName}{" vs. competitors"}
-              </button>
-              <span aria-hidden="true" style={css("color: #9A9C94")}>
-                {"\u00b7"}
-              </span>
-              <button onClick={v.jumpApprovals} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; font-weight: 600; color: #1C5CAB; text-decoration: underline")}>
-                {"Waiting on regulators"}
-              </button>
-            </nav>
+            <div style={css("display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between")}>
+              <div role="group" aria-label="Filters" style={css("display: flex; flex-wrap: wrap; gap: 10px; align-items: center")}>
+                <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
+                  {"Competitor "}
+                  <select value={v.fComp} onChange={v.setFComp} style={css(v.compSelStyle)}>
+                    {(v.compOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
+                      <option value={o.v}>
+                        {o.label}
+                      </option>
+                    </Fragment>))}
+                  </select>
+                </label>
+                <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
+                  {"State "}
+                  <select value={v.fState} onChange={v.setFState} style={css(v.stateSelStyle)}>
+                    {(v.stateOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
+                      <option value={o.v}>
+                        {o.label}
+                      </option>
+                    </Fragment>))}
+                  </select>
+                </label>
+                <label style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57")}>
+                  {"Years "}
+                  <select value={v.fYears} onChange={v.setFYears} style={css(v.yearSelStyle)}>
+                    {(v.yearOpts || []).map((o: any, o_i: number) => (<Fragment key={o_i}>
+                      <option value={o.v}>
+                        {o.label}
+                      </option>
+                    </Fragment>))}
+                  </select>
+                </label>
+                {truthy(v.filtersOn) ? (<>
+                  <button onClick={v.clearFilters} style={css("min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; font-size: 13px; cursor: pointer")}>
+                    {"Clear filters"}
+                  </button>
+                </>) : null}
+                {truthy(v.filtersOn) ? (<>
+                  <span style={css("font-size: 12px; color: #5B5E57")}>
+                    {v.filterNote}
+                  </span>
+                </>) : null}
+              </div>
+              <nav aria-label="On this page" style={css("display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px")}>
+                <span style={css("color: #5B5E57")}>
+                  {"Jump to"}
+                </span>
+                <button onClick={v.jumpMap} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB")}>
+                  {"Map"}
+                </button>
+                <button onClick={v.jumpTrends} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB")}>
+                  {v.youName}{" vs. competitors"}
+                </button>
+                <button onClick={v.jumpApprovals} style={css("background: transparent; border: 0; padding: 0; min-height: 32px; cursor: pointer; font-size: 13px; color: #1C5CAB")}>
+                  {"Waiting on regulators"}
+                </button>
+              </nav>
+            </div>
             <div style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start")}>
               <section id="bp-map" aria-label="Rate changes by state and year" style={css("flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px")}>
                 <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start")}>
@@ -296,7 +290,7 @@ export function View({ v }: { v: any }) {
                       </Fragment>))}
                     </div>
                     <div style={css("overflow-x: auto")}>
-                      <div style={css("position: relative; width: 100%; min-width: 600px; max-width: 940px; margin: 0 auto")}>
+                      <div className="map-frame" style={css("position: relative; width: 100%; min-width: 600px; max-width: 940px; margin: 0 auto")}>
                         <svg viewBox="-60 0 1030 612" role="img" aria-label={v.ovMap.aria} style={css("width: 100%; height: auto; display: block")} onMouseLeave={v.ovMap.leave}>
                           {(v.ovMap.shapes || []).map((sh: any, sh_i: number) => (<Fragment key={sh_i}>
                             <path className="map-state" d={sh.d} fill={sh.fill} onClick={sh.pick} onMouseMove={sh.move}>
@@ -314,14 +308,14 @@ export function View({ v }: { v: any }) {
                         </svg>
                         {(v.ovMap.labels || []).map((lb: any, lb_i: number) => (<Fragment key={lb_i}>
                           <span style={css(lb.style)}>
-                            <span style={css("font-size: 12px; font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
+                            <span className="map-abbr" style={css("font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
                               {lb.abbr}
                               {truthy(lb.isNew) ? (<>
                                 <span aria-label="new" style={css("width: 7px; height: 7px; border-radius: 999px; background: #171717; box-shadow: 0 0 0 1.5px #FFFFFF")}>
                                 </span>
                               </>) : null}
                             </span>
-                            <span style={css("font-size: 11.5px; font-weight: 500; line-height: 1.1")}>
+                            <span className="map-value" style={css("font-weight: 500; line-height: 1.1")}>
                               {lb.value}
                             </span>
                           </span>
@@ -416,7 +410,7 @@ export function View({ v }: { v: any }) {
                 </p>
                 <div style={css("border-top: 1px solid #E4E5DE; padding-top: 14px; display: flex; flex-direction: column; gap: 10px")}>
                   <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline")}>
-                    <h3 style={css("margin: 0; font-size: 15px")}>
+                    <h3 style={css("margin: 0; font-size: 14px")}>
                       {v.cellTitle}
                     </h3>
                     <span style={css("font-size: 12px; color: #5B5E57")}>
@@ -476,8 +470,8 @@ export function View({ v }: { v: any }) {
             <section aria-label="Cumulative rate change" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
               <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"How has "}{v.youName}{" moved compared with competitors?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Rate level over time"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {v.trendHint}
@@ -559,8 +553,8 @@ export function View({ v }: { v: any }) {
             <div style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start")}>
               <section aria-label={String(v.youName ?? "") + " versus competitor average by state"} style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"Has "}{v.youName}{" raised rates more or less than competitors?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Total change by state"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {v.compareHint}
@@ -568,12 +562,12 @@ export function View({ v }: { v: any }) {
                 </div>
                 <div style={css("display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F423C")}>
                   <span style={css("display: flex; align-items: center; gap: 6px")}>
-                    <span style={css("width: 14px; height: 10px; border-radius: 3px; background: #2A78D6")}>
+                    <span style={css("width: 14px; height: 10px; border-radius: 3px; background: #171717")}>
                     </span>
                     {v.youName}
                   </span>
                   <span style={css("display: flex; align-items: center; gap: 6px")}>
-                    <span style={css("width: 14px; height: 10px; border-radius: 3px; background: #EB6834")}>
+                    <span style={css("width: 14px; height: 10px; border-radius: 3px; background: #A9ABA2")}>
                     </span>
                     {"Competitor average"}
                   </span>
@@ -627,7 +621,7 @@ export function View({ v }: { v: any }) {
                   {" All competitors"}
                 </button>
                 <div style={css("display: flex; flex-direction: column")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px")}>
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px")}>
                     {v.prof.name}
                     {truthy(v.prof.showWatch) ? (<>
                       <button onClick={v.prof.toggleWatch} aria-pressed={v.prof.watchOn} style={css(v.prof.watchStyle)}>
@@ -652,7 +646,7 @@ export function View({ v }: { v: any }) {
               <section aria-label="Latest change by state" style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
                   <h3 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
-                    {"Where did "}{v.prof.name}{" last change rates?"}
+                    {"Latest change by state"}
                   </h3>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {"Most recent rate change in each state. Grey means no rate change on file since "}{v.sinceYear}{". Click a state to open the filing."}
@@ -671,7 +665,7 @@ export function View({ v }: { v: any }) {
                   </Fragment>))}
                 </div>
                 <div style={css("overflow-x: auto")}>
-                  <div style={css("position: relative; min-width: 600px")}>
+                  <div className="map-frame" style={css("position: relative; min-width: 600px")}>
                     <svg viewBox="-60 0 1030 612" role="img" aria-label={v.prof.map.aria} style={css("width: 100%; height: auto; display: block")} onMouseLeave={v.prof.map.leave}>
                       {(v.prof.map.shapes || []).map((sh: any, sh_i: number) => (<Fragment key={sh_i}>
                         <path className="map-state" d={sh.d} fill={sh.fill} onClick={sh.pick} onMouseMove={sh.move}>
@@ -689,14 +683,14 @@ export function View({ v }: { v: any }) {
                     </svg>
                     {(v.prof.map.labels || []).map((lb: any, lb_i: number) => (<Fragment key={lb_i}>
                       <span style={css(lb.style)}>
-                        <span style={css("font-size: 12px; font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
+                        <span className="map-abbr" style={css("font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
                           {lb.abbr}
                           {truthy(lb.isNew) ? (<>
                             <span aria-label="new" style={css("width: 7px; height: 7px; border-radius: 999px; background: #171717; box-shadow: 0 0 0 1.5px #FFFFFF")}>
                             </span>
                           </>) : null}
                         </span>
-                        <span style={css("font-size: 11.5px; font-weight: 500; line-height: 1.1")}>
+                        <span className="map-value" style={css("font-weight: 500; line-height: 1.1")}>
                           {lb.value}
                         </span>
                       </span>
@@ -724,10 +718,10 @@ export function View({ v }: { v: any }) {
                   <h3 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                     {"Average change by year"}
                   </h3>
-                  <div style={css("display: flex; align-items: flex-end; gap: 10px; height: 140px; border-bottom: 1px solid #D7D9D0; padding: 0 4px")}>
+                  <div style={css("display: flex; align-items: flex-end; gap: 6px; height: 140px; border-bottom: 1px solid #D7D9D0; padding: 0 2px")}>
                     {(v.prof.years || []).map((py: any, py_i: number) => (<Fragment key={py_i}>
-                      <div title={py.tip} style={css("flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%")}>
-                        <span style={css("font-size: 11px; font-weight: 600")}>
+                      <div title={py.tip} style={css("flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%")}>
+                        <span style={css("font-size: 10px; font-weight: 600; white-space: nowrap; letter-spacing: -0.02em")}>
                           {py.label}
                         </span>
                         <span style={css(py.barStyle)}>
@@ -735,9 +729,9 @@ export function View({ v }: { v: any }) {
                       </div>
                     </Fragment>))}
                   </div>
-                  <div style={css("display: flex; gap: 10px; padding: 0 4px")}>
+                  <div style={css("display: flex; gap: 6px; padding: 0 2px")}>
                     {(v.prof.years || []).map((py: any, py_i: number) => (<Fragment key={py_i}>
-                      <span style={css("flex: 1; text-align: center; font-size: 11px; color: #5B5E57")}>
+                      <span style={css("flex: 1 1 0; min-width: 0; text-align: center; font-size: 11px; color: #5B5E57")}>
                         {py.year}
                       </span>
                     </Fragment>))}
@@ -776,8 +770,8 @@ export function View({ v }: { v: any }) {
           <section aria-label="Competitors" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px")}>
             <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start")}>
               <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                  {"Who is moving fastest?"}
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                  {"All companies"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>
                   {"Click a name for its map and filings."}
@@ -792,7 +786,7 @@ export function View({ v }: { v: any }) {
                 <thead>
                   <tr style={css("text-align: left; font-size: 12px; color: #5B5E57")}>
                     <th scope="col" style={css("padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600")}>
-                      {"Competitor"}
+                      {"Company"}
                     </th>
                     <th scope="col" style={css("padding: 10px; border-bottom: 1px solid #E4E5DE; font-weight: 600")}>
                       {"Program"}
@@ -818,6 +812,11 @@ export function View({ v }: { v: any }) {
                         <button onClick={c.open} style={css("min-height: 40px; background: transparent; border: 0; padding: 0; cursor: pointer; font-weight: 600; font-size: 14px; color: #1C5CAB; text-decoration: underline; text-align: left")}>
                           {c.name}
                         </button>
+                        {truthy(c.isYou) ? (<>
+                          <span style={css("margin-left: 8px; font-size: 11px; font-weight: 600; color: #0D366B; background: #D6E6FA; border-radius: 999px; padding: 1px 8px")}>
+                            {"You"}
+                          </span>
+                        </>) : null}
                       </th>
                       <td style={css("padding: 12px 10px; border-bottom: 1px solid #ECEDE7")}>
                         <span style={css(c.programStyle)}>
@@ -864,7 +863,7 @@ export function View({ v }: { v: any }) {
             <div style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start")}>
               <section aria-label="Pending filings" style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                     {"No decision yet"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
@@ -872,7 +871,7 @@ export function View({ v }: { v: any }) {
                   </span>
                 </div>
                 {(v.pending || []).map((pd: any, pd_i: number) => (<Fragment key={pd_i}>
-                  <button onClick={pd.open} style={css("text-align: left; min-height: 56px; background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 10px 14px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 150px 72px; gap: 12px; align-items: center; color: #171717")}>
+                  <button onClick={pd.open} style={css("text-align: left; min-height: 56px; background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 10px 14px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 150px 96px; gap: 12px; align-items: center; color: #171717")}>
                     <span style={css("display: flex; flex-direction: column; min-width: 0")}>
                       <span style={css("font-weight: 600")}>
                         {pd.who}
@@ -901,8 +900,8 @@ export function View({ v }: { v: any }) {
               </section>
               <section aria-label="Median days to decision by state" style={css("flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"How long do decisions take?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Time to a decision"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {"Median days from filing to decision, slowest states first"}
@@ -987,7 +986,7 @@ export function View({ v }: { v: any }) {
                 <span style={css("font-size: 12px; color: #5B5E57")}>
                   {v.filing.state}{" \u00b7 "}{v.filing.tracking}
                 </span>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {v.filing.carrier}
                 </h2>
                 <span style={css("font-size: 13px; color: #3F423C")}>
@@ -1026,7 +1025,7 @@ export function View({ v }: { v: any }) {
                 </div>
                 <div style={css("background: #FAFBF7; border: 1px solid #E4E5DE; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px")}>
                   <span style={css("font-size: 12px; color: #5B5E57")}>
-                    {"Their data supported"}
+                    {"Indicated change"}
                   </span>
                   <span style={css("font-weight: 600; font-size: 16px")}>
                     {v.filing.indicated}
@@ -1214,10 +1213,10 @@ export function View({ v }: { v: any }) {
       </>) : null}
       {truthy(v.alertsOpen) ? (<>
         <div onClick={v.closeAlerts} style={css("position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 23, 23, 0.45); display: flex; justify-content: center; align-items: center; padding: min(24px, 3vw); box-sizing: border-box; z-index: 20")}>
-          <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Set up alerts" style={css("width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
+          <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Email updates" style={css("width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
             <div style={css("display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7")}>
               <div style={css("display: flex; flex-direction: column; gap: 4px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {"Email updates"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>
@@ -1378,7 +1377,7 @@ export function View({ v }: { v: any }) {
           <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Competitor list" style={css("width: 100%; max-width: 620px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
             <div style={css("display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7")}>
               <div style={css("display: flex; flex-direction: column; gap: 4px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {"Competitor list"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>

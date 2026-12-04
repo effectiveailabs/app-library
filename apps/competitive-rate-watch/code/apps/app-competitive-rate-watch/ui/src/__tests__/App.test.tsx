@@ -63,7 +63,6 @@ const dataset = {
   meta: { today: '2026-11-15', since: '2026-10-01', next: '2026-12-01' },
   config: {
     title: 'Acme Rate Watch',
-    tagline: 'Rival filings, all 50 states + DC',
     marketLabel: 'personal auto',
     sinceYear: '2020',
     trendsFrom: 2021,
@@ -127,7 +126,7 @@ test('shows the change feed under the configured customer and title', async () =
       <App />
     </QueryClientProvider>,
   );
-  expect(await screen.findByText('What changed since your last visit')).toBeInTheDocument();
+  expect(await screen.findByText('Recent changes')).toBeInTheDocument();
   expect(screen.getByText(/Updated Nov 15/)).toBeInTheDocument();
   expect(screen.getByText('Acme Rate Watch')).toBeInTheDocument();
   // The customer's own context on each change, from brands[0] and the configured start year.
@@ -153,6 +152,8 @@ test('lists each change to a filing as its own entry, read separately', async ()
   expect(
     screen.getByText('Rival Insurance’s California change is now in effect'),
   ).toBeInTheDocument();
+  // The program and SERFF number tell rows about different filings apart.
+  expect(screen.getAllByText('Personal Auto · RIVL-2')).toHaveLength(3);
   // RIVL-1: its decision and its effective date; RIVL-2: all three.
   expect(screen.getByText(/5 new since/)).toBeInTheDocument();
   fireEvent.click(screen.getByText('California approved Rival Insurance +3.0%'));
