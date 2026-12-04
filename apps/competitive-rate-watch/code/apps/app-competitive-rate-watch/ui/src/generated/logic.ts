@@ -859,7 +859,7 @@ export const mockupMethods = (Base) => class extends Base {
       views: views, isTable: st.view === 'table', isMap: st.view === 'map',
       mapYears: mapYears, ovMap: ovMap,
       rowHeader: st.rowsBy === 'competitor' ? 'Competitor' : 'State',
-      mapTitle: 'Where ' + (st.fComp === 'all' ? 'competitor' : poss(st.fComp)) + ' rates are moving' + whereLabel,
+      mapTitle: (st.fComp === 'all' ? 'Competitor' : poss(st.fComp)) + ' rate changes by state' + whereLabel,
       heatSubtitle: st.view === 'map'
         ? (mode === 'count' ? 'Number of rate filings in each state, by the year they take effect. Click a state for its filings.' : 'Average rate change in each state, by the year it takes effect. Click a state for its filings.')
         : st.rowsBy === 'competitor'
@@ -885,7 +885,7 @@ export const mockupMethods = (Base) => class extends Base {
       clearHover: function () { self.setState({ hover: null }); },
       trendHint: 'Rate level, with ' + baseYear + ' set to 100. A line at 126 means rates are up 26% since ' + baseYear + ', averaged across the states each company files in. Hover a year for the numbers.',
       trendAria: 'Line chart of cumulative rate level for ' + YOU + ' and competitors, ' + baseYear + ' to ' + years[years.length - 1],
-      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : ''),
+      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : '') + '. Each bar is one state’s own total, so it can sit well above or below the all-state average in the chart above',
       compare: compare, noCompare: compare.length === 0, competitors: competitors,
       pending: pending, noPending: pending.length === 0, approvalDays: approvalDays,
       reviews: reviews, reviewLeft: openReviews ? openReviews + ' to answer · about 2 minutes' : 'All answered',

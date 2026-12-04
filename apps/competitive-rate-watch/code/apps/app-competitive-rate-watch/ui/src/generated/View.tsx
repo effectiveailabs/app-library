@@ -87,7 +87,7 @@ export function View({ v }: { v: any }) {
             <section aria-label="What changed" style={css("flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px")}>
               <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-end")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px")}>
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px")}>
                     {"Recent changes"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57; display: flex; flex-wrap: wrap; gap: 10px; align-items: center")}>
@@ -152,8 +152,8 @@ export function View({ v }: { v: any }) {
               </>) : null}
             </section>
             <div style={css("flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px")}>
-              <section aria-label="How you get told" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
+              <section aria-label="Email updates" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {"Email updates"}
                 </h2>
                 <span style={css("display: flex; gap: 10px; align-items: flex-start; font-size: 13px")}>
@@ -173,9 +173,6 @@ export function View({ v }: { v: any }) {
                     </span>
                   </span>
                 </span>
-                <button onClick={v.openAlerts} style={css("min-height: 36px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer")}>
-                  {"Choose who gets emails"}
-                </button>
               </section>
             </div>
           </div>
@@ -413,7 +410,7 @@ export function View({ v }: { v: any }) {
                 </p>
                 <div style={css("border-top: 1px solid #E4E5DE; padding-top: 14px; display: flex; flex-direction: column; gap: 10px")}>
                   <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline")}>
-                    <h3 style={css("margin: 0; font-size: 15px")}>
+                    <h3 style={css("margin: 0; font-size: 14px")}>
                       {v.cellTitle}
                     </h3>
                     <span style={css("font-size: 12px; color: #5B5E57")}>
@@ -473,8 +470,8 @@ export function View({ v }: { v: any }) {
             <section aria-label="Cumulative rate change" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
               <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"How has "}{v.youName}{" moved compared with competitors?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Rate level over time"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {v.trendHint}
@@ -556,8 +553,8 @@ export function View({ v }: { v: any }) {
             <div style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start")}>
               <section aria-label={String(v.youName ?? "") + " versus competitor average by state"} style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"Has "}{v.youName}{" raised rates more or less than competitors?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Total change by state"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {v.compareHint}
@@ -624,7 +621,7 @@ export function View({ v }: { v: any }) {
                   {" All competitors"}
                 </button>
                 <div style={css("display: flex; flex-direction: column")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px")}>
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px")}>
                     {v.prof.name}
                     {truthy(v.prof.showWatch) ? (<>
                       <button onClick={v.prof.toggleWatch} aria-pressed={v.prof.watchOn} style={css(v.prof.watchStyle)}>
@@ -649,7 +646,7 @@ export function View({ v }: { v: any }) {
               <section aria-label="Latest change by state" style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
                   <h3 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
-                    {"Where did "}{v.prof.name}{" last change rates?"}
+                    {"Latest change by state"}
                   </h3>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {"Most recent rate change in each state. Grey means no rate change on file since "}{v.sinceYear}{". Click a state to open the filing."}
@@ -773,8 +770,8 @@ export function View({ v }: { v: any }) {
           <section aria-label="Competitors" style={css("background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px")}>
             <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start")}>
               <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                  {"Who is moving fastest?"}
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                  {"All companies"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>
                   {"Click a name for its map and filings."}
@@ -866,7 +863,7 @@ export function View({ v }: { v: any }) {
             <div style={css("display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start")}>
               <section aria-label="Pending filings" style={css("flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                     {"No decision yet"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
@@ -903,8 +900,8 @@ export function View({ v }: { v: any }) {
               </section>
               <section aria-label="Median days to decision by state" style={css("flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px")}>
                 <div style={css("display: flex; flex-direction: column; gap: 2px")}>
-                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px")}>
-                    {"How long do decisions take?"}
+                  <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
+                    {"Time to a decision"}
                   </h2>
                   <span style={css("font-size: 13px; color: #5B5E57")}>
                     {"Median days from filing to decision, slowest states first"}
@@ -989,7 +986,7 @@ export function View({ v }: { v: any }) {
                 <span style={css("font-size: 12px; color: #5B5E57")}>
                   {v.filing.state}{" \u00b7 "}{v.filing.tracking}
                 </span>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {v.filing.carrier}
                 </h2>
                 <span style={css("font-size: 13px; color: #3F423C")}>
@@ -1216,10 +1213,10 @@ export function View({ v }: { v: any }) {
       </>) : null}
       {truthy(v.alertsOpen) ? (<>
         <div onClick={v.closeAlerts} style={css("position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 23, 23, 0.45); display: flex; justify-content: center; align-items: center; padding: min(24px, 3vw); box-sizing: border-box; z-index: 20")}>
-          <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Set up alerts" style={css("width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
+          <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Email updates" style={css("width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
             <div style={css("display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7")}>
               <div style={css("display: flex; flex-direction: column; gap: 4px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {"Email updates"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>
@@ -1380,7 +1377,7 @@ export function View({ v }: { v: any }) {
           <aside onClick={v.stopClick} role="dialog" aria-modal="true" aria-label="Competitor list" style={css("width: 100%; max-width: 620px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column")}>
             <div style={css("display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7")}>
               <div style={css("display: flex; flex-direction: column; gap: 4px")}>
-                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px")}>
+                <h2 style={css("margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px")}>
                   {"Competitor list"}
                 </h2>
                 <span style={css("font-size: 13px; color: #5B5E57")}>

@@ -66,7 +66,7 @@ Export</button>
 <section aria-label="What changed" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-end">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px">Recent changes</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px">Recent changes</h2>
 <span style="font-size: 13px; color: #5B5E57; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">{{feedSubtitle}}<sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button onClick="{{markAllRead}}" style="background: transparent; border: 0; padding: 0; min-height: 24px; cursor: pointer; font-size: 13px; color: #1C5CAB; text-decoration: underline">Mark all as read</button></sc-if></span>
 </div>
 </div>
@@ -100,10 +100,9 @@ Export</button>
 </section>
 
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<section aria-label="How you get told" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">Email updates</h2>
+<section aria-label="Email updates" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Email updates</h2>
 <span style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C5CAB" style="flex: none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span><strong>{{recipCountLabel}}</strong><br><span style="color: #5B5E57">{{recipSummary}}</span></span></span>
-<button onClick="{{openAlerts}}" style="min-height: 36px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer">Choose who gets emails</button>
 </section>
 
 </div>
@@ -243,7 +242,7 @@ Export</button>
 <p style="margin: 0; font-size: 12px; color: #5B5E57; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: center"><span>{{dateNote}}</span><span>{{zeroNote}} <button onClick="{{toggleZero}}" style="background: transparent; border: 0; padding: 0; min-height: 24px; cursor: pointer; font-size: 12px; color: #1C5CAB; text-decoration: underline">{{zeroToggle}}</button></span><sc-if value="{{showFl}}" hint-placeholder-val="{{ false }}"><span>{{flNote}}</span></sc-if></p>
 <div style="border-top: 1px solid #E4E5DE; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
-<h3 style="margin: 0; font-size: 15px">{{cellTitle}}</h3>
+<h3 style="margin: 0; font-size: 14px">{{cellTitle}}</h3>
 <span style="font-size: 12px; color: #5B5E57">{{cellSummary}}</span>
 </div>
 <sc-if value="{{hasCellFilings}}" hint-placeholder-val="{{ true }}">
@@ -279,7 +278,7 @@ Export</button>
 <section aria-label="Cumulative rate change" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">How has {{youName}} moved compared with competitors?</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Rate level over time</h2>
 <span style="font-size: 13px; color: #5B5E57">{{trendHint}}</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #3F423C">
@@ -332,7 +331,7 @@ Export</button>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <section aria-label="{{youName}} versus competitor average by state" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">Has {{youName}} raised rates more or less than competitors?</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Total change by state</h2>
 <span style="font-size: 13px; color: #5B5E57">{{compareHint}}</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F423C">
@@ -366,7 +365,7 @@ Export</button>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
 All competitors</button>
 <div style="display: flex; flex-direction: column">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">{{prof.name}}<sc-if value="{{prof.showWatch}}" hint-placeholder-val="{{ true }}"><button onClick="{{prof.toggleWatch}}" aria-pressed="{{prof.watchOn}}" style="{{prof.watchStyle}}">{{prof.watchLabel}}</button></sc-if></h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">{{prof.name}}<sc-if value="{{prof.showWatch}}" hint-placeholder-val="{{ true }}"><button onClick="{{prof.toggleWatch}}" aria-pressed="{{prof.watchOn}}" style="{{prof.watchStyle}}">{{prof.watchLabel}}</button></sc-if></h2>
 <span style="font-size: 13px; color: #5B5E57">{{prof.program}} · rate filings in {{prof.states}} states · {{prof.cumulative}} since {{trendsFrom}}</span>
 </div>
 </div>
@@ -379,7 +378,7 @@ All competitors</button>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <section aria-label="Latest change by state" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Where did {{prof.name}} last change rates?</h3>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Latest change by state</h3>
 <span style="font-size: 13px; color: #5B5E57">Most recent rate change in each state. Grey means no rate change on file since {{sinceYear}}. Click a state to open the filing.</span>
 </div>
 <div role="list" aria-label="Map legend" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12.5px; color: #3F423C">
@@ -453,7 +452,7 @@ All competitors</button>
 <section aria-label="Competitors" style="background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">Who is moving fastest?</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">All companies</h2>
 <span style="font-size: 13px; color: #5B5E57">Click a name for its map and filings.</span>
 </div>
 <button onClick="{{openRoster}}" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9CBC2; background: #FFFFFF; color: #171717; font-weight: 600; cursor: pointer">Edit competitor list</button>
@@ -501,7 +500,7 @@ All competitors</button>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <section aria-label="Pending filings" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">No decision yet</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">No decision yet</h2>
 <span style="font-size: 13px; color: #5B5E57">Longest wait first. Click one to open the filing.</span>
 </div>
 <sc-for list="{{pending}}" as="pd" hint-placeholder-count="5">
@@ -515,7 +514,7 @@ All competitors</button>
 </section>
 <section aria-label="Median days to decision by state" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5DE; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px">How long do decisions take?</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Time to a decision</h2>
 <span style="font-size: 13px; color: #5B5E57">Median days from filing to decision, slowest states first</span>
 </div>
 <sc-for list="{{approvalDays}}" as="ad" hint-placeholder-count="8">
@@ -569,7 +568,7 @@ All competitors</button>
 <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 12px; color: #5B5E57">{{filing.state}} · {{filing.tracking}}</span>
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px">{{filing.carrier}}</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">{{filing.carrier}}</h2>
 <span style="font-size: 13px; color: #3F423C">{{filing.program}}</span>
 </div>
 <button onClick="{{closeFiling}}" aria-label="Close filing detail" style="width: 44px; height: 44px; flex: none; border-radius: 8px; border: 1px solid #E4E5DE; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -675,10 +674,10 @@ Ask about this filing</button></sc-if>
 
 <sc-if value="{{alertsOpen}}" hint-placeholder-val="{{ false }}">
 <div onClick="{{closeAlerts}}" style="position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 23, 23, 0.45); display: flex; justify-content: center; align-items: center; padding: min(24px, 3vw); box-sizing: border-box; z-index: 20">
-<aside onClick="{{stopClick}}" role="dialog" aria-modal="true" aria-label="Set up alerts" style="width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column">
+<aside onClick="{{stopClick}}" role="dialog" aria-modal="true" aria-label="Email updates" style="width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px">Email updates</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Email updates</h2>
 <span style="font-size: 13px; color: #5B5E57">Shared with your team. Everyone on the list gets the same emails.</span>
 </div>
 <button onClick="{{closeAlerts}}" aria-label="Close email updates" style="width: 44px; height: 44px; flex: none; border-radius: 8px; border: 1px solid #E4E5DE; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -744,7 +743,7 @@ Ask about this filing</button></sc-if>
 <aside onClick="{{stopClick}}" role="dialog" aria-modal="true" aria-label="Competitor list" style="width: 100%; max-width: 620px; max-height: 100%; overflow: hidden; background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); box-sizing: border-box; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 1px solid #ECEDE7">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 21px">Competitor list</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px">Competitor list</h2>
 <span style="font-size: 13px; color: #5B5E57">Shared with your team. Hidden competitors leave every view and email.</span>
 </div>
 <button onClick="{{closeRoster}}" aria-label="Close competitor list" style="width: 44px; height: 44px; flex: none; border-radius: 8px; border: 1px solid #E4E5DE; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -1648,7 +1647,7 @@ class Component extends DCLogic {
       views: views, isTable: st.view === 'table', isMap: st.view === 'map',
       mapYears: mapYears, ovMap: ovMap,
       rowHeader: st.rowsBy === 'competitor' ? 'Competitor' : 'State',
-      mapTitle: 'Where ' + (st.fComp === 'all' ? 'competitor' : poss(st.fComp)) + ' rates are moving' + whereLabel,
+      mapTitle: (st.fComp === 'all' ? 'Competitor' : poss(st.fComp)) + ' rate changes by state' + whereLabel,
       heatSubtitle: st.view === 'map'
         ? (mode === 'count' ? 'Number of rate filings in each state, by the year they take effect. Click a state for its filings.' : 'Average rate change in each state, by the year it takes effect. Click a state for its filings.')
         : st.rowsBy === 'competitor'
@@ -1674,7 +1673,7 @@ class Component extends DCLogic {
       clearHover: function () { self.setState({ hover: null }); },
       trendHint: 'Rate level, with ' + baseYear + ' set to 100. A line at 126 means rates are up 26% since ' + baseYear + ', averaged across the states each company files in. Hover a year for the numbers.',
       trendAria: 'Line chart of cumulative rate level for ' + YOU + ' and competitors, ' + baseYear + ' to ' + years[years.length - 1],
-      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : ''),
+      compareHint: 'Total change ' + (years.length > 1 ? years[0] + '–' + years[years.length - 1] : 'in ' + years[0]) + ', ' + YOU + ' vs. the competitor average' + (cmpStates.length > 1 ? ', in ' + cmp.length + ' of the busiest states where both have filed' : '') + '. Each bar is one state’s own total, so it can sit well above or below the all-state average in the chart above',
       compare: compare, noCompare: compare.length === 0, competitors: competitors,
       pending: pending, noPending: pending.length === 0, approvalDays: approvalDays,
       reviews: reviews, reviewLeft: openReviews ? openReviews + ' to answer · about 2 minutes' : 'All answered',
