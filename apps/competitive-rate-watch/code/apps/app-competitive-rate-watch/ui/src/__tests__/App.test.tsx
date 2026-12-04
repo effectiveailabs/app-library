@@ -152,6 +152,8 @@ test('lists each change to a filing as its own entry, read separately', async ()
   expect(
     screen.getByText('Rival Insurance’s California change is now in effect'),
   ).toBeInTheDocument();
+  // The program and SERFF number tell rows about different filings apart.
+  expect(screen.getAllByText('Personal Auto · RIVL-2')).toHaveLength(3);
   // RIVL-1: its decision and its effective date; RIVL-2: all three.
   expect(screen.getByText(/5 new since/)).toBeInTheDocument();
   fireEvent.click(screen.getByText('California approved Rival Insurance +3.0%'));

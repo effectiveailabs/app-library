@@ -7,3 +7,7 @@ table{border-collapse:separate;border-spacing:4px}
 .map-state:hover{filter:brightness(0.9);stroke:#171717;stroke-width:1.5px}
 .map-label{font-size:12.5px;font-weight:650;font-family:Inter,system-ui,sans-serif}
 .map-days{font-size:13px;font-weight:500}
+.map-frame{container-type:inline-size}
+@media (max-width:1080px){.header-updated{display:none!important}}
+.map-abbr{font-size:clamp(9px,1.5cqw,12px)}
+.map-value{font-size:clamp(8.5px,1.45cqw,11.5px)}

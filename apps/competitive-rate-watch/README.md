@@ -79,10 +79,9 @@ Everything that differs between insurers is in `manifest.json`:
 
 | Field | What it is |
 | --- | --- |
-| `title`, `description`, `icon` | The app's name (page header, browser tab, email subjects), its catalog card and icon. |
+| `title`, `description`, `icon` | The app's name (page header, browser tab, email subjects), its catalog card and icon. A title ending in `(demo)` shows in the header as the name with a Demo badge. |
 | `effectiveCapabilityBindings.emailRecipients` | The only addresses the app may email. The platform enforces this list; the team picks from it under **Email updates**. |
 | `rateWatch.org` | Your Effective organization's slug. Filing links go to `https://<org>.effectiveai.app/filing/<tracking number>` and emails link to `https://<org>--<app ID>.hub.effectiveai.app`. Set `rateWatch.filingUrl` (containing `{t}`) or `rateWatch.appUrl` to change them. |
-| `rateWatch.tagline` | The line under the title. |
 | `rateWatch.customer` | The insurer the app is for. `companies`: upper-case parts of its SERFF filing company names (a filing belongs to it when the company name contains one). `groups`: its NAIC group codes. Optional `product` (must appear in the product name) and `program` (the label on Competitors). |
 | `rateWatch.competitors` | The same fields for each competitor. The team can hide these and add more in the app; the app saves only those changes, so removing or renaming one here takes effect. |
 | `rateWatch.market.typeOfInsurance` | SERFF type-of-insurance patterns (SQL `LIKE`), for example `["04.0%"]` for homeowners. |

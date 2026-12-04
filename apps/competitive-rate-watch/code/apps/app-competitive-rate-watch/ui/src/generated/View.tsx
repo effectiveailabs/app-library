@@ -40,7 +40,7 @@ export function View({ v }: { v: any }) {
             </Fragment>))}
           </nav>
           <div style={css("margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0")}>
-            <span style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57; margin-right: 6px")}>
+            <span className="header-updated" style={css("display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5B5E57; margin-right: 6px")}>
               <span style={css("width: 7px; height: 7px; border-radius: 999px; background: #1BAF7A")}>
               </span>
               {v.updatedLine}
@@ -125,8 +125,13 @@ export function View({ v }: { v: any }) {
                             {it.type}
                           </span>
                         </span>
-                        <span style={css(it.rowTitleStyle)}>
-                          {it.title}
+                        <span style={css("flex: 1 1 240px; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px")}>
+                          <span style={css(it.rowTitleStyle)}>
+                            {it.title}
+                          </span>
+                          <span title={it.sub} style={css("flex: 0 1 auto; max-width: 280px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #5B5E57")}>
+                            {it.sub}
+                          </span>
                         </span>
                       </span>
                       <span style={css("flex: none; " + (it.changeRow || ""))}>
@@ -288,7 +293,7 @@ export function View({ v }: { v: any }) {
                       </Fragment>))}
                     </div>
                     <div style={css("overflow-x: auto")}>
-                      <div style={css("position: relative; width: 100%; min-width: 600px; max-width: 940px; margin: 0 auto")}>
+                      <div className="map-frame" style={css("position: relative; width: 100%; min-width: 600px; max-width: 940px; margin: 0 auto")}>
                         <svg viewBox="-60 0 1030 612" role="img" aria-label={v.ovMap.aria} style={css("width: 100%; height: auto; display: block")} onMouseLeave={v.ovMap.leave}>
                           {(v.ovMap.shapes || []).map((sh: any, sh_i: number) => (<Fragment key={sh_i}>
                             <path className="map-state" d={sh.d} fill={sh.fill} onClick={sh.pick} onMouseMove={sh.move}>
@@ -306,14 +311,14 @@ export function View({ v }: { v: any }) {
                         </svg>
                         {(v.ovMap.labels || []).map((lb: any, lb_i: number) => (<Fragment key={lb_i}>
                           <span style={css(lb.style)}>
-                            <span style={css("font-size: 12px; font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
+                            <span className="map-abbr" style={css("font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
                               {lb.abbr}
                               {truthy(lb.isNew) ? (<>
                                 <span aria-label="new" style={css("width: 7px; height: 7px; border-radius: 999px; background: #171717; box-shadow: 0 0 0 1.5px #FFFFFF")}>
                                 </span>
                               </>) : null}
                             </span>
-                            <span style={css("font-size: 11.5px; font-weight: 500; line-height: 1.1")}>
+                            <span className="map-value" style={css("font-weight: 500; line-height: 1.1")}>
                               {lb.value}
                             </span>
                           </span>
@@ -663,7 +668,7 @@ export function View({ v }: { v: any }) {
                   </Fragment>))}
                 </div>
                 <div style={css("overflow-x: auto")}>
-                  <div style={css("position: relative; min-width: 600px")}>
+                  <div className="map-frame" style={css("position: relative; min-width: 600px")}>
                     <svg viewBox="-60 0 1030 612" role="img" aria-label={v.prof.map.aria} style={css("width: 100%; height: auto; display: block")} onMouseLeave={v.prof.map.leave}>
                       {(v.prof.map.shapes || []).map((sh: any, sh_i: number) => (<Fragment key={sh_i}>
                         <path className="map-state" d={sh.d} fill={sh.fill} onClick={sh.pick} onMouseMove={sh.move}>
@@ -681,14 +686,14 @@ export function View({ v }: { v: any }) {
                     </svg>
                     {(v.prof.map.labels || []).map((lb: any, lb_i: number) => (<Fragment key={lb_i}>
                       <span style={css(lb.style)}>
-                        <span style={css("font-size: 12px; font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
+                        <span className="map-abbr" style={css("font-weight: 700; line-height: 1.1; display: flex; align-items: center; gap: 3px")}>
                           {lb.abbr}
                           {truthy(lb.isNew) ? (<>
                             <span aria-label="new" style={css("width: 7px; height: 7px; border-radius: 999px; background: #171717; box-shadow: 0 0 0 1.5px #FFFFFF")}>
                             </span>
                           </>) : null}
                         </span>
-                        <span style={css("font-size: 11.5px; font-weight: 500; line-height: 1.1")}>
+                        <span className="map-value" style={css("font-weight: 500; line-height: 1.1")}>
                           {lb.value}
                         </span>
                       </span>
