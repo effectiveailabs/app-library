@@ -32,10 +32,9 @@ editing.
 
    | Field | What it is |
    | --- | --- |
-   | `title`, `description`, `icon` | The app's name (page header, page title, email subjects), its catalog card and icon. |
+   | `title`, `description`, `icon` | The app's name (page header, page title, email subjects), its catalog card and icon. A title ending in `(demo)` shows in the header as the name with a Demo badge. |
    | `effectiveCapabilityBindings.emailRecipients` | The only addresses the app may email. The platform enforces this list. |
    | `rateWatch.org` | The customer's organization slug. Filing links go to `https://<org>.effectiveai.app/filing/<tracking number>` and emails link to `https://<org>--<app ID>.hub.effectiveai.app`. Set `rateWatch.filingUrl` (with `{t}`) or `rateWatch.appUrl` to override. |
-   | `rateWatch.tagline` | The line under the title. |
    | `rateWatch.customer` | The customer, always first. `companies`: upper-case parts of the SERFF filing company names that belong to it. `groups`: its NAIC group codes. Optional `product` (must appear in the product name) and `program` (the label on the Competitors page). |
    | `rateWatch.competitors` | The same fields for each competitor. The team can hide these and add more in the app; the app saves only those changes, so removing or renaming a competitor here takes effect. |
    | `rateWatch.market.typeOfInsurance` | SERFF type-of-insurance patterns (SQL `LIKE`), e.g. `["04.0%"]` for homeowners. |

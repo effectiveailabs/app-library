@@ -11,7 +11,6 @@ from datetime import date, timedelta
 CONFIG = {
     "appId": "app-competitive-rate-watch",
     "title": "Competitive Rate Watch",
-    "tagline": "Sample data: fictional homeowners carriers, all 50 states + DC",
     "appUrl": "http://127.0.0.1",
     "filingUrl": "https://example.com/filings/{t}",
     "roster": [

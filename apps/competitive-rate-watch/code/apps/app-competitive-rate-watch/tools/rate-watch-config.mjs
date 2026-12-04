@@ -156,7 +156,6 @@ export function readConfig(appRoot) {
   const config = {
     appId,
     title,
-    tagline: text(rw.tagline, 'rateWatch.tagline', { max: 120, optional: true }),
     appUrl:
       text(rw.appUrl, 'rateWatch.appUrl', { max: 200, pattern: /^https:\/\//, optional: true }) ||
       `https://${org}--${appId}.hub.effectiveai.app`,

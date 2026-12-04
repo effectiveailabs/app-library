@@ -65,6 +65,10 @@ export class RateWatch extends Base {
     if (Object.keys(changed).length) this.props.savePrefs(changed);
   }
 
+  componentWillUnmount() {
+    document.body.style.overflow = '';
+  }
+
   // Called by the design logic (generated/logic.ts) for the team-shared lists.
   teamSaveRecipient(email: string, daily: boolean, monthly: boolean, isNew?: boolean) {
     void this.props.teamApi.saveRecipient(email, daily, monthly, isNew).then((ok) => {

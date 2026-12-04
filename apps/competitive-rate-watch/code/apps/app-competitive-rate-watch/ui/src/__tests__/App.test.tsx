@@ -63,7 +63,6 @@ const dataset = {
   meta: { today: '2026-11-15', since: '2026-10-01', next: '2026-12-01' },
   config: {
     title: 'Acme Rate Watch',
-    tagline: 'Rival filings, all 50 states + DC',
     marketLabel: 'personal auto',
     sinceYear: '2020',
     trendsFrom: 2021,
