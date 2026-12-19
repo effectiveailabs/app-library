@@ -5,6 +5,7 @@ Open-source example apps built with Effective AI. Explore how they work, run the
 ## Apps
 
 - [Competitive Rate Watch](apps/competitive-rate-watch/) watches one insurer's competitors' rate filings in every state, compares their rate moves with the insurer's own, and emails the team what changed.
+- [Competitor Filing Desk](apps/competitor-filing-desk/) is a weekly newsletter of an insurer's competitors' filings in its specialty lines, drafted by an agent from SERFF with the evidence behind every story, and a reader where the team reads each issue and asks about it.
 - [Underwriting Desk](apps/underwriting-desk/) lets underwriters work broker submissions on a program run in Effective: the answers its rules need, referrals and sign-offs, quotes, binds and declines.
 
 ## Use an app
