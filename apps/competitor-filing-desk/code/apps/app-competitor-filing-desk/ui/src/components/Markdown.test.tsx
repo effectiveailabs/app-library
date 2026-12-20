@@ -63,13 +63,13 @@ test('slash shorthand links every filing in the run', () => {
 test('unlinkedFilings stay plain text (reference-only citations)', () => {
   const { container } = render(
     <Markdown
-      content={'Referencing credit model GMMX-134456442 and filing GMMX-135002556.'}
-      unlinkedFilings={new Set(['GMMX-134456442'])}
+      content={'Referencing credit model PLMA-134456442 and filing PLMA-135002556.'}
+      unlinkedFilings={new Set(['PLMA-134456442'])}
     />,
   );
   const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
-  expect(hrefs).toEqual([`${FILING_BASE}GMMX-135002556`]);
-  expect(container.textContent).toContain('GMMX-134456442');
+  expect(hrefs).toEqual([`${FILING_BASE}PLMA-135002556`]);
+  expect(container.textContent).toContain('PLMA-134456442');
 });
 
 test('Florida IRFS numbers link like SERFF tracking numbers', () => {

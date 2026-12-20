@@ -28,7 +28,7 @@ function normalizeArtifactLinks(md: string): string {
 
 /**
  * Auto-link SERFF tracking numbers to the filing page — including slash
- * shorthand (`GECC-135001097/1876/1976/1970` links all four filings).
+ * shorthand (`WDRX-135001097/1876/1976/1970` links all four filings).
  * `unlinked` filings (reference-only citations, e.g. a credit model the
  * memo points to) stay plain text — no dead "Filing not found" links.
  */

@@ -120,7 +120,7 @@ describe('readerProse — invariants', () => {
   it('never leaves machine identifiers or raw file extensions behind', () => {
     const body = [
       'Aggregate -1.78% (`serff_rate_impact.overall_rate_impact`); VA (VA_Filing_Memo.txt p.1-2).',
-      '(ASHF-134985185.txt p.6-13) and (GMMX-135001764 · `serff_rate_impact`).',
+      '(ASHF-134985185.txt p.6-13) and (PLMA-135001764 · `serff_rate_impact`).',
       '`serff_filing_objections` counts are floors; memos via `florida_filings` on request.',
     ].join('\n');
     const out = readerProse(body);

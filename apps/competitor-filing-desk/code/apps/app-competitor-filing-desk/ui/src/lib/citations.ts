@@ -107,7 +107,7 @@ export function filingStatusTags(filing: CitedFiling): string[] {
   return tags.length ? tags.slice(0, 3) : ['cited'];
 }
 
-/** SERFF tracking numbers (GECC-135001325) plus Florida IRFS state numbers
+/** SERFF tracking numbers (WDRX-135001325) plus Florida IRFS state numbers
  * (FL-26-032368) — both resolve on the platform filing page. */
 export const TRACKING_RE_SRC = '[A-Z]{4}-[A-Z]?\\d{8,11}|FL-\\d{2}-\\d{6}';
 const FILING_ID_RE = new RegExp(`\\b(?:${TRACKING_RE_SRC})\\b`, 'g');
@@ -161,7 +161,7 @@ function summarize(line: string): string {
 }
 
 /**
- * Expand slash shorthand like `GECC-135001097/1876/1976/1970` into full
+ * Expand slash shorthand like `WDRX-135001097/1876/1976/1970` into full
  * tracking numbers (each suffix replaces the tail of the previous number).
  */
 export function expandSlashSuffixes(base: string, rest: string): string[] {
