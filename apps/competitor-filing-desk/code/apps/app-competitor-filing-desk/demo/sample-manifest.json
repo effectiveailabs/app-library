@@ -1,0 +1,148 @@
+{
+  "id": "app-competitor-filing-desk",
+  "title": "Harborline Specialty Filing Desk",
+  "description": "Fictional sample desk for the local demo and tests. Every company, filing and person in it is made up.",
+  "icon": "📰",
+  "filingDesk": {
+    "customer": {
+      "name": "Harborline",
+      "legalName": "Harborline Specialty Insurance Company",
+      "match": "harborline"
+    },
+    "tenantUrl": "https://harborline.example.invalid",
+    "states": [],
+    "audience": "Harborline leadership and product, claims and underwriting staff",
+    "cadence": "Weekly, Monday morning Eastern, covering the prior Monday through Sunday",
+    "lanes": [
+      {
+        "id": "liquor-bars",
+        "label": "Liquor & bars",
+        "prose": "liquor and bars",
+        "topic": "Liquor liability and assault or battery for bars, taverns and restaurants",
+        "toi": [
+          "05.0",
+          "17.0",
+          "17.1",
+          "17.2",
+          "35.0"
+        ],
+        "keywords": [
+          "%liquor%",
+          "%dram shop%",
+          "%tavern%",
+          "%nightclub%",
+          "%bar and restaurant%",
+          "%assault and battery%"
+        ],
+        "competitors": [
+          "Northgate",
+          "Ridgeview"
+        ],
+        "notes": "Assault or battery limitations, sublimits and exclusions for drinking establishments are in scope; a general assault exclusion in an unrelated program is not."
+      },
+      {
+        "id": "security-gl",
+        "label": "Security services GL",
+        "prose": "security services general liability",
+        "topic": "Security guard and security services general liability",
+        "toi": [
+          "05.0",
+          "17.0",
+          "17.1",
+          "17.2"
+        ],
+        "keywords": [
+          "%security guard%",
+          "%security service%",
+          "%guard service%",
+          "%armed guard%"
+        ],
+        "competitors": [
+          "Bluestone",
+          "Cardinal Specialty"
+        ],
+        "notes": "Most named competitors here write surplus lines and file little in SERFF; a quiet week is common and is reported with one plain sentence."
+      },
+      {
+        "id": "childcare-abuse",
+        "label": "Childcare abuse & molestation",
+        "prose": "childcare abuse and molestation",
+        "topic": "Childcare, daycare and human-services abuse and molestation coverage",
+        "toi": [
+          "05.0",
+          "17.0",
+          "17.1",
+          "17.2",
+          "20.0"
+        ],
+        "keywords": [
+          "%abuse%",
+          "%molestation%",
+          "%child care%",
+          "%childcare%",
+          "%day care%",
+          "%daycare%"
+        ],
+        "competitors": [
+          "Northgate",
+          "Ashford Mutual"
+        ],
+        "notes": "A day care filing qualifies when it changes abuse or molestation coverage, limits or underwriting."
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Northgate",
+        "prefixes": [
+          "NGTE",
+          "NGTX"
+        ]
+      },
+      {
+        "name": "Ridgeview",
+        "prefixes": [
+          "RDGB",
+          "RDGA",
+          "RDGM"
+        ]
+      },
+      {
+        "name": "Ashford Mutual",
+        "prefixes": [
+          "ASHF"
+        ]
+      },
+      {
+        "name": "Bluestone",
+        "prefixes": [
+          "BLST",
+          "BLSW"
+        ],
+        "note": "includes Keel programs"
+      },
+      {
+        "name": "Cardinal Specialty",
+        "prefixes": []
+      }
+    ],
+    "sourceGroups": {
+      "Keel Mutual": "Bluestone/Keel",
+      "Keel Specialty": "Bluestone/Keel"
+    },
+    "researchLinks": [
+      "Harborline's own liquor and abuse forms comparison (fictional sample reference)"
+    ],
+    "tracking": [
+      {
+        "category": "topic",
+        "value": "named-competitors-first",
+        "label": "Harborline-named competitors lead each lane; other carriers follow"
+      },
+      {
+        "category": "topic",
+        "value": "surplus-lines-caveat",
+        "label": "Surplus-lines carriers file little publicly; a quiet lane is a finding"
+      }
+    ]
+  }
+}

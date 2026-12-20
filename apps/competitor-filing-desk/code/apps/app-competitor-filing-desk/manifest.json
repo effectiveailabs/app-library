@@ -1,0 +1,73 @@
+{
+  "id": "app-competitor-filing-desk",
+  "title": "Competitor Filing Desk",
+  "description": "Weekly competitor filing intelligence for your specialty lines, with the evidence behind every story.",
+  "icon": "📰",
+  "filingDesk": {
+    "customer": {
+      "name": "REPLACE_ME",
+      "legalName": "REPLACE_ME",
+      "match": "REPLACE_ME"
+    },
+    "tenantUrl": "https://REPLACE_ME.effectiveai.app",
+    "states": [],
+    "audience": "REPLACE_ME leadership and product, claims and underwriting staff",
+    "cadence": "Weekly, Monday morning Eastern, covering the prior Monday through Sunday",
+    "lanes": [
+      {
+        "id": "REPLACE_ME",
+        "label": "REPLACE_ME",
+        "prose": "",
+        "topic": "REPLACE_ME",
+        "toi": [
+          "17.0"
+        ],
+        "keywords": [
+          "%REPLACE_ME%"
+        ],
+        "competitors": [
+          "REPLACE_ME"
+        ],
+        "notes": ""
+      }
+    ],
+    "competitors": [
+      {
+        "name": "REPLACE_ME",
+        "prefixes": []
+      }
+    ],
+    "researchLinks": [],
+    "tracking": [
+      {
+        "category": "topic",
+        "value": "named-competitors-first",
+        "label": "Named competitors lead each lane; other carriers follow"
+      },
+      {
+        "category": "topic",
+        "value": "surplus-lines-caveat",
+        "label": "Surplus-lines carriers file little publicly; a quiet lane is a finding"
+      }
+    ]
+  },
+  "agentName": "general-agent",
+  "hasUi": true,
+  "runtime": {
+    "kind": "cloudflare_worker",
+    "language": "python",
+    "entrypoint": "worker/app_backend.py"
+  },
+  "sequence": [
+    {
+      "type": "send",
+      "message": {
+        "type": "text",
+        "text": "Welcome to the filing desk.\n\nAsk about a draft edition, a cited filing, or the evidence behind a story."
+      }
+    }
+  ],
+  "effectiveCapabilities": [
+    "serff:view"
+  ]
+}

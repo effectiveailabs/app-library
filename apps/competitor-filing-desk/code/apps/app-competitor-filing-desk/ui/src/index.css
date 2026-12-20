@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@effectiveai/ui/base.css";
+@source "../node_modules/@effectiveai/ui/dist";
+
+@layer base {
+  body {
+    background: color-mix(in oklab, var(--background) 96%, var(--muted));
+  }
+}
+
+.lane-count-grid > button:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--border);
+}
+
+.lane-count-grid > button:nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .lane-count-grid > button:nth-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .lane-count-grid > button:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .lane-count-grid > button:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+}
