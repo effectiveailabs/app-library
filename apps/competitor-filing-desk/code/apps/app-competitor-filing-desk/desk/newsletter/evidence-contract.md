@@ -10,7 +10,7 @@ Frontmatter must contain inline JSON with declared lanes:
 lanes: {{lanesInline}}
 ```
 
-Allowed values are {{laneIds}}.
+Allowed lane IDs: {{laneIds}}.
 Declare every lane in every issue, including a quiet lane.
 
 Frontmatter `date` is the edition date and supplies the reader H2.

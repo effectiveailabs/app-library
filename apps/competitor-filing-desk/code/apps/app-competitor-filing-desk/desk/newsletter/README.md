@@ -1,7 +1,7 @@
 # {{title}}
 
 A weekly newsletter on competitor filings in {{customer}}'s specialty lines.
-One Markdown-backed archive covers the {{laneIds}} lanes, in {{geography}}.
+One Markdown-backed archive covers {{laneCount}} ({{laneIds}}), in {{geography}}.
 Each issue declares every lane, including a quiet one; it is never split by
 lane. The app reads the lane metadata and the hidden evidence ledger.
 

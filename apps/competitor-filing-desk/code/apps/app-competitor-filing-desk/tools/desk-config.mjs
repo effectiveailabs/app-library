@@ -50,7 +50,7 @@ function prose(items) {
 }
 
 /** Check one manifest and build its settings. */
-function checkManifest(manifest, appId) {
+function checkManifest(manifest, appId, deploy) {
   const errors = [];
   const placeholders = [];
   const fail = (where, message) => errors.push(`${where}: ${message}`);
@@ -80,7 +80,8 @@ function checkManifest(manifest, appId) {
     return value;
   }
 
-  if (manifest.id !== appId) fail('id', `must be the app folder's name, ${appId}`);
+  // Only the deployed manifest names the app; the sample desk works under whatever ID the copy has.
+  if (deploy && manifest.id !== appId) fail('id', `must be the app folder's name, ${appId}`);
   const title = text(manifest.title, 'title', { min: 3, max: 60 });
   const description = text(manifest.description, 'description', { min: 10, max: 300 });
   const fd = manifest.filingDesk && typeof manifest.filingDesk === 'object' ? manifest.filingDesk : {};
@@ -416,7 +417,7 @@ export function buildTarget(appRoot, target) {
   } catch (error) {
     return { errors: [`${target.manifest}: ${error.message}`], placeholders: [], outputs: {} };
   }
-  const { errors, placeholders, config } = checkManifest(manifest, path.basename(appRoot));
+  const { errors, placeholders, config } = checkManifest(manifest, path.basename(appRoot), target.deploy);
   const docs = renderDocs(appRoot, config, errors);
   return {
     errors: errors.map((e) => `${target.manifest} ${e}`),
