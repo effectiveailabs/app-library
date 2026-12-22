@@ -144,8 +144,8 @@ The same day, a copy was previewed and published on an Effective workspace. It c
 two editions of a form, two different forms and a pair that differed by one number, and
 refused a PDF without text. Each took about 20 seconds. The app's agent analyzed a
 comparison, searched live SERFF data, quoted a filing and saved both results to the app.
-That test led to small layout and agent instruction fixes, which were checked locally but
-not published again. Deleting was checked only locally. The screenshots come from the
+Later fixes to the comparison, layout and agent instructions were checked locally but not
+published again. Deleting was checked only locally. The screenshots come from the
 local sample, which includes example agent analysis.
 
 The example is MIT licensed. Dependencies retain their own licenses. PyMuPDF, which

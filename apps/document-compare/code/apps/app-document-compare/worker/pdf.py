@@ -55,6 +55,14 @@ def _line_boxes(page):
     return boxes
 
 
+def _find(page, lines, text, nth):
+    boxes = lines.get(text, [])
+    if nth < len(boxes):
+        return [boxes[nth]]
+    # Without a whole line to match, one or two characters would be found all over the page.
+    return page.search_for(text) if len(text) >= 3 else []
+
+
 def draw_page(doc, index, highlights):
     """The page as PNG bytes: plain, and with its changed lines marked (None without changes)."""
     page = doc[index]
@@ -63,9 +71,8 @@ def draw_page(doc, index, highlights):
         return plain, None
     # Find every line first: drawing on the page changes what is searched.
     lines = _line_boxes(page)
-    # Without a whole line to match, one or two characters would be found all over the page.
-    marks = [(rect, kind) for text, kind in highlights if text.strip()
-             for rect in lines.get(text.strip()) or (page.search_for(text.strip()) if len(text.strip()) >= 3 else [])]
+    marks = [(rect, kind) for text, nth, kind in highlights if text.strip()
+             for rect in _find(page, lines, text.strip(), nth)]
     for rect, kind in marks:
         page.draw_rect(rect, color=None, fill=COLORS[kind], fill_opacity=0.35, overlay=True)
     return plain, _png(page) if marks else None

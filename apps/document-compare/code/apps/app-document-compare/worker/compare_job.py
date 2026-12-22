@@ -47,6 +47,7 @@ async def _compare(app, row, pdf):
 
     result = diff.compute_diff([texts["a"][i] for i in pages["a"]], [texts["b"][i] for i in pages["b"]],
                                full_text=bool(row["full_text"]))
+    await store.set_page_counts(app, row["id"], len(pages["a"]), len(pages["b"]))
     for side in ("a", "b"):
         highlights = result.pop(f"highlights_{side}")
         for shown, index in enumerate(pages[side]):

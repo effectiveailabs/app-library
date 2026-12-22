@@ -1,4 +1,5 @@
 import { cn } from '@effectiveai/ui';
+import { Fragment } from 'react';
 import type { DiffData, DiffLine } from '../../../types';
 import styles from './TextDiffTab.module.css';
 
@@ -33,44 +34,34 @@ export function TextDiffTab({ diff }: TextDiffTabProps) {
             </span>
           </div>
           <div className={styles['diff-grid']}>
-            {/* Original */}
-            <div className={styles['diff-col']}>
-              <div
-                className={cn(
-                  styles['col-header'],
-                  'border-b border-border px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground',
-                )}
-              >
-                Original
-              </div>
-              <div>
-                {pageDiff.left.map((line, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: per-page diff lines are a static, ordered list — never reordered or filtered; content can repeat across lines.
-                  <DiffLineRow key={`l-${pageDiff.page}-${i}`} line={line} lineNumber={i + 1} />
-                ))}
-              </div>
-            </div>
+            <ColumnHeader>Original</ColumnHeader>
             <div className="bg-border" />
-            {/* Revised */}
-            <div className={styles['diff-col']}>
-              <div
-                className={cn(
-                  styles['col-header'],
-                  'border-b border-border px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground',
-                )}
-              >
-                Revised
-              </div>
-              <div>
-                {pageDiff.right.map((line, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: per-page diff lines are a static, ordered list — never reordered or filtered; content can repeat across lines.
-                  <DiffLineRow key={`r-${pageDiff.page}-${i}`} line={line} lineNumber={i + 1} />
-                ))}
-              </div>
-            </div>
+            <ColumnHeader>Revised</ColumnHeader>
+            {/* One grid row per pair of lines, so a line that wraps on one side keeps the rest aligned. */}
+            {pageDiff.left.map((line, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: per-page diff lines are a static, ordered list — never reordered or filtered; content can repeat across lines.
+              <Fragment key={`${pageDiff.page}-${i}`}>
+                <DiffLineRow line={line} lineNumber={i + 1} />
+                <div className="bg-border" />
+                <DiffLineRow line={pageDiff.right[i]} lineNumber={i + 1} />
+              </Fragment>
+            ))}
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+function ColumnHeader({ children }: { children: string }) {
+  return (
+    <div
+      className={cn(
+        styles['col-header'],
+        'border-b border-border px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground',
+      )}
+    >
+      {children}
     </div>
   );
 }

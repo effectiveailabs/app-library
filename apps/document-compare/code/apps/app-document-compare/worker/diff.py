@@ -11,6 +11,7 @@ Two modes:
 """
 import difflib
 import re
+from collections import Counter
 
 # Lines that mark a copyright cover sheet or a watermark.
 _BOILERPLATE = [
@@ -19,6 +20,14 @@ _BOILERPLATE = [
     re.compile(r"all\s+rights\s+reserved", re.IGNORECASE),
     re.compile(r"permission\s+.*\s+reproduce", re.IGNORECASE),
 ]
+# A line that is only a copyright notice. Stricter than the above, because full-text mode drops these
+# lines: a clause that mentions ISO or copyrighted material must stay.
+_NOTICE = re.compile(
+    r"^\W*(?:(?:this\s+\w+\s+)?(?:includes?|contains?)\s+)?copyrighted?\s+material"
+    r"(?:\W*$|.*(?:insurance\s+services\s+office|permission))"
+    r"|(?:©|\(c\)|copyright\b).*(?:insurance\s+services\s+office|all\s+rights\s+reserved)"
+    r"|^\W*insurance\s+services\s+office(?:,?\s*inc)?[\W\d]*$"
+    r"|^\W*all\s+rights\s+reserved\W*$", re.IGNORECASE)
 
 
 def _is_boilerplate_line(line):
@@ -43,22 +52,31 @@ def _escape(text):
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def _lines(text, page):
+    """The page's lines as (text, page index, how many lines above it on the page say the same)."""
+    seen, result = Counter(), []
+    for line in text.splitlines():
+        result.append((line, page, seen[line.strip()]))
+        seen[line.strip()] += 1
+    return result
+
+
 def _joined(lines):
-    return "\n".join(text for text, _ in lines).strip()
+    return "\n".join(line[0] for line in lines).strip()
 
 
 def _context(lines, index):
-    return "\n".join(text for text, _ in lines[max(0, index - 1):index + 2]).strip()[:200]
+    return "\n".join(line[0] for line in lines[max(0, index - 1):index + 2]).strip()[:200]
 
 
 def _compare(a, b, out):
-    """Diff two lists of (text, page index) lines into `out`. Returns one left/right block."""
+    """Diff two lists of _lines() into `out`. Returns one left/right block."""
     left, right, count = [], [], 0
-    matcher = difflib.SequenceMatcher(None, [text for text, _ in a], [text for text, _ in b])
+    matcher = difflib.SequenceMatcher(None, [line[0] for line in a], [line[0] for line in b])
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         old, new = a[i1:i2], b[j1:j2]
         if tag == "equal":
-            for (text, _), (same, _) in zip(old, new):
+            for (text, *_), (same, *_) in zip(old, new):
                 out["redline"].append(_escape(text))
                 left.append({"text": text, "type": "equal"})
                 right.append({"text": same, "type": "equal"})
@@ -83,30 +101,30 @@ def _compare(a, b, out):
             "context": _context(a, i1) if original else _context(b, j1),
         })
         for lines, tag_name, side in ((old, "del", "highlights_a"), (new, "ins", "highlights_b")):
-            for text, page in lines:
+            for text, page, nth in lines:
                 if text.strip():
                     out["redline"].append(f"<{tag_name}>{_escape(text)}</{tag_name}>")
-                    out[side].setdefault(page, []).append((text, kind))
+                    out[side].setdefault(page, []).append((text, nth, kind))
     return {"left": left, "right": right, "change_count": count}
 
 
 def compute_diff(pages_a, pages_b, full_text=False):
     """Compare two lists of page texts. Pages in the result count from 1 in the lists given.
 
-    `highlights_a` and `highlights_b` map a page index to the changed lines on it."""
+    `highlights_a` and `highlights_b` map a page index to its changed lines: the text, how many lines
+    above it on the page say the same, and the kind of change."""
     out = {"changes": [], "redline": [], "highlights_a": {}, "highlights_b": {}}
     blocks = []
     if full_text:
         def lines(pages):
-            return [(line, i) for i, text in enumerate(pages) for line in text.splitlines()
-                    if not _is_boilerplate_line(line)]
+            return [line for i, text in enumerate(pages) for line in _lines(text, i) if not _NOTICE.search(line[0])]
         blocks.append({"page": 1, **_compare(lines(pages_a), lines(pages_b), out)})
     else:
         for i in range(max(len(pages_a), len(pages_b))):
             if i:
                 out["redline"].append('<hr class="page-break"/>')
-            a = [(line, i) for line in pages_a[i].splitlines()] if i < len(pages_a) else []
-            b = [(line, i) for line in pages_b[i].splitlines()] if i < len(pages_b) else []
+            a = _lines(pages_a[i], i) if i < len(pages_a) else []
+            b = _lines(pages_b[i], i) if i < len(pages_b) else []
             blocks.append({"page": i + 1, **_compare(a, b, out)})
     return {
         "mode": "full_text" if full_text else "paged",

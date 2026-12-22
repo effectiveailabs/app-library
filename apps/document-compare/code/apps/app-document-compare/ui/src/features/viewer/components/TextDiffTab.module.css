@@ -1,13 +1,8 @@
 .diff-grid {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   max-height: 640px;
   overflow-y: auto;
-}
-
-.diff-col {
-  min-width: 0;
-  overflow-x: auto;
 }
 
 .col-header {

@@ -52,7 +52,14 @@ class Diff(unittest.TestCase):
         self.assertEqual([(c["type"], c["page"], c["original"], c["revised"]) for c in result["changes"]],
                          [("modification", 2, "four", "4")])
         self.assertEqual((result["highlights_a"], result["highlights_b"], result["total_pages"]),
-                         ({1: [("four", "modification")]}, {1: [("4", "modification")]}, 2))
+                         ({1: [("four", 0, "modification")]}, {1: [("4", 0, "modification")]}, 2))
+
+    def test_full_text_drops_copyright_notices_but_not_clauses_that_mention_iso(self):
+        notice = "Includes copyrighted material of Insurance Services Office, Inc., with its permission."
+        clause = "We exclude losses under Insurance Services Office form CG 21 {}."
+        result = diff.compute_diff([clause.format("00") + "\n" + notice], [clause.format("47")], full_text=True)
+        self.assertEqual([(c["original"], c["revised"]) for c in result["changes"]],
+                         [(clause.format("00"), clause.format("47"))])
 
     def test_document_text_cannot_add_markup_to_the_redline(self):
         result = diff.compute_diff(["<script>x</script>"], ["<img src=x>"])
@@ -77,14 +84,35 @@ class Comparisons(unittest.TestCase):
     def test_marks_only_the_changed_line_not_its_words_elsewhere(self):
         import pdf as pages
         doc = fitz.open(stream=pdf("We pay any insured.\ninsured."), filetype="pdf")
-        boxes = [d["rect"] for d in (pages.draw_page(doc, 0, [("insured.", "deletion")]), doc[0].get_drawings())[1]]
+        boxes = [d["rect"] for d in (pages.draw_page(doc, 0, [("insured.", 0, "deletion")]), doc[0].get_drawings())[1]]
         self.assertEqual(len(boxes), 1)
 
     def test_marks_a_changed_line_of_one_or_two_characters(self):
         import pdf as pages
         doc = fitz.open(stream=pdf("Limit 100\n10"), filetype="pdf")
-        pages.draw_page(doc, 0, [("10", "modification")])
+        pages.draw_page(doc, 0, [("10", 0, "modification")])
         self.assertEqual(len(doc[0].get_drawings()), 1)
+
+    def test_marks_only_the_copy_of_a_repeated_line_that_changed(self):
+        import pdf as pages
+        old, new = "First limit\n100\nSecond limit\n100", "First limit\n100\nSecond limit\n200"
+        doc = fitz.open(stream=pdf(old), filetype="pdf")
+        texts = pages.page_texts(doc, "a.pdf")
+        marked = diff.compute_diff(texts, [new + "\n"])["highlights_a"][0]
+        pages.draw_page(doc, 0, marked)
+        second = doc[0].search_for("100")[1]
+        self.assertEqual([d["rect"].contains(second.tl + (1, 3)) for d in doc[0].get_drawings()], [True])
+
+    def test_deleting_after_a_job_died_leaves_no_files(self):
+        import pdf as pages
+        self.app.jobs = types.SimpleNamespace(send=lambda *a, **k: asyncio.sleep(0))
+        got = compare(self.app, pdf("Old", "Same"), pdf("New", "Same"))
+        draw = unittest.mock.patch.object(pages, "draw_page", side_effect=[(b"png", b"png"), MemoryError()])
+        with draw, self.assertRaises(MemoryError):
+            run(backend.run_job("compare", {"comparisonId": got["id"]}, self.app, self.app.identity))
+        self.assertTrue([key for key in self.app.BLOBS if "/pages/" in key])
+        get(self.app, f"/api/comparisons/{got['id']}", "DELETE")
+        self.assertEqual(dict(self.app.BLOBS), {})
 
     def test_a_scan_fails_instead_of_comparing_as_identical(self):
         got = compare(self.app, pdf(""), pdf(""))

@@ -115,6 +115,12 @@ async def touch(app, comparison_id):
     await app.DB.prepare("UPDATE comparisons SET updated_at = ? WHERE id = ?").bind(now(), comparison_id).run()
 
 
+async def set_page_counts(app, comparison_id, page_count_a, page_count_b):
+    """Saved before the pages are drawn, so that delete() finds the images of a job that died."""
+    await app.DB.prepare("UPDATE comparisons SET page_count_a = ?, page_count_b = ? WHERE id = ?").bind(
+        page_count_a, page_count_b, comparison_id).run()
+
+
 async def complete(app, comparison_id, counts):
     names = list(counts)
     return bool(rows(await app.DB.prepare(
