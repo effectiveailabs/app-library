@@ -18,8 +18,11 @@ async def _complete(app, comparison_id):
     return row
 
 
-def _clip(text):
-    return text if len(text) <= MAX_TEXT else text[:MAX_TEXT] + " [cut]"
+def _part(change, start):
+    """The change with at most MAX_TEXT characters of each side, and where to go on if there are more."""
+    sides = {side: change[side][start:start + MAX_TEXT] for side in ("original", "revised")}
+    more = max(len(change["original"]), len(change["revised"])) > start + MAX_TEXT
+    return {**change, **sides, **({"next_text_offset": start + MAX_TEXT} if more else {})}
 
 
 def _text(args, key):
@@ -53,13 +56,17 @@ async def call(name, args, app, user_id):
         }
 
     if name == "get_changes":
+        if args.get("change_id"):
+            changes = [c for c in changes if c["id"] == args["change_id"]]
+            if not changes:
+                raise ValueError(f"No change {args['change_id']!r} in this comparison")
         if args.get("type") in TYPES:
             changes = [c for c in changes if c["type"] == args["type"]]
         if args.get("page"):
             changes = [c for c in changes if c["page"] == int(args["page"])]
         offset, limit = max(0, int(args.get("offset") or 0)), max(1, min(int(args.get("limit") or 40), 100))
-        shown = [{**c, "original": _clip(c["original"]), "revised": _clip(c["revised"])}
-                 for c in changes[offset:offset + limit]]
+        start = max(0, int(args.get("text_offset") or 0)) if args.get("change_id") else 0
+        shown = [_part(c, start) for c in changes[offset:offset + limit]]
         return {"total": len(changes), "offset": offset, "changes": shown, "more": offset + limit < len(changes)}
 
     if name == "save_change_annotations":

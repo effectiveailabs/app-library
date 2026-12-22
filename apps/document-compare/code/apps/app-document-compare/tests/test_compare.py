@@ -7,6 +7,7 @@ import json
 import sys
 import types
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,6 +80,12 @@ class Comparisons(unittest.TestCase):
         boxes = [d["rect"] for d in (pages.draw_page(doc, 0, [("insured.", "deletion")]), doc[0].get_drawings())[1]]
         self.assertEqual(len(boxes), 1)
 
+    def test_marks_a_changed_line_of_one_or_two_characters(self):
+        import pdf as pages
+        doc = fitz.open(stream=pdf("Limit 100\n10"), filetype="pdf")
+        pages.draw_page(doc, 0, [("10", "modification")])
+        self.assertEqual(len(doc[0].get_drawings()), 1)
+
     def test_a_scan_fails_instead_of_comparing_as_identical(self):
         got = compare(self.app, pdf(""), pdf(""))
         self.assertEqual(got["status"], "failed")
@@ -143,6 +150,20 @@ class Tools(unittest.TestCase):
         self.assertNotIn("explanation", change())
         call("c1")
         self.assertEqual((change()["explanation"], change()["coverage_effect"]), ("Narrower.", "restricts"))
+
+    def test_the_agent_can_read_all_of_a_long_change(self):
+        import tools
+        app = server.new_app(backend, "u1")
+        got = compare(app, pdf("Old"), pdf("A new and longer exclusion"))
+        text, args = "", {"comparison_id": got["id"], "change_id": "c1"}
+        with unittest.mock.patch.object(tools, "MAX_TEXT", 10):
+            while True:
+                change = run(backend.call_tool("get_changes", args, app, app.identity))["changes"][0]
+                text += change["revised"]
+                if "next_text_offset" not in change:
+                    break
+                args["text_offset"] = change["next_text_offset"]
+        self.assertEqual(text, "A new and longer exclusion")
 
 
 if __name__ == "__main__":

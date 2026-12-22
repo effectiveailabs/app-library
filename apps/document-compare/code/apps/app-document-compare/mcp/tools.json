@@ -41,7 +41,7 @@
   },
   {
     "name": "get_changes",
-    "description": "Read a comparison's changes in reading order, with their text, page, surrounding lines and any saved annotation. Filter by type or page; page through with offset.",
+    "description": "Read a comparison's changes in reading order, with their text, page, surrounding lines and any saved annotation. Filter by type or page; page through with offset. A change with next_text_offset has more text: call again with its change_id and that text_offset.",
     "annotations": {
       "readOnlyHint": true
     },
@@ -63,6 +63,12 @@
         "page": {
           "type": "integer",
           "minimum": 1
+        },
+        "change_id": { "type": "string", "description": "Read only this change" },
+        "text_offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "With change_id: the next_text_offset of the previous answer"
         },
         "offset": {
           "type": "integer",

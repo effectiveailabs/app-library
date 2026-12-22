@@ -3,6 +3,8 @@ import type { Comparison, ComparisonSummary } from '../types';
 import { apiFetch } from './api';
 
 const POLL_MS = 2_000;
+// The agent can add its analysis to a finished comparison while someone has it open.
+const ANALYSIS_POLL_MS = 10_000;
 
 /** Call an API route, turning an error answer into an Error with the server's message. */
 async function request(path: string, init?: RequestInit): Promise<Response> {
@@ -27,7 +29,12 @@ export function useComparison(id: string) {
   return useQuery<Comparison>({
     queryKey: ['comparison', id],
     queryFn: async () => (await request(`comparisons/${id}`)).json(),
-    refetchInterval: (query) => (query.state.data?.status === 'processing' ? POLL_MS : false),
+    refetchInterval: (query) =>
+      query.state.data?.status === 'processing'
+        ? POLL_MS
+        : query.state.data?.status === 'complete'
+          ? ANALYSIS_POLL_MS
+          : false,
   });
 }
 

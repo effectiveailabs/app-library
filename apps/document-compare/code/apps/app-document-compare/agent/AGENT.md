@@ -35,6 +35,7 @@ different forms**.
 1. Find the comparison with `list_comparisons`. If more than one could be meant,
    ask which.
 2. Read `get_comparison`, then `get_changes` until `more` is false.
+   For a change with `next_text_offset`, read the rest of its text too.
 3. Summarize the changes that matter, with short quotes and page numbers. Say
    what a change does, not only that text changed. Keep renumbering and edition
    dates to one line.

@@ -63,8 +63,9 @@ def draw_page(doc, index, highlights):
         return plain, None
     # Find every line first: drawing on the page changes what is searched.
     lines = _line_boxes(page)
-    marks = [(rect, kind) for text, kind in highlights if len(text.strip()) >= 3
-             for rect in lines.get(text.strip()) or page.search_for(text.strip())]
+    # Without a whole line to match, one or two characters would be found all over the page.
+    marks = [(rect, kind) for text, kind in highlights if text.strip()
+             for rect in lines.get(text.strip()) or (page.search_for(text.strip()) if len(text.strip()) >= 3 else [])]
     for rect, kind in marks:
         page.draw_rect(rect, color=None, fill=COLORS[kind], fill_opacity=0.35, overlay=True)
     return plain, _png(page) if marks else None
