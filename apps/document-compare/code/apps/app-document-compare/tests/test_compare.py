@@ -61,6 +61,11 @@ class Diff(unittest.TestCase):
         self.assertEqual([(c["original"], c["revised"]) for c in result["changes"]],
                          [(clause.format("00"), clause.format("47"))])
 
+    def test_one_change_among_many_repeated_lines_is_one_change(self):
+        page = "\n".join(["Limit 100"] * 25)
+        result = diff.compute_diff([page] * 10, [page] * 4 + [page.replace("100", "200", 1)] + [page] * 5, full_text=True)
+        self.assertEqual([(c["original"], c["revised"]) for c in result["changes"]], [("Limit 100", "Limit 200")])
+
     def test_document_text_cannot_add_markup_to_the_redline(self):
         result = diff.compute_diff(["<script>x</script>"], ["<img src=x>"])
         self.assertEqual(result["redline_html"],

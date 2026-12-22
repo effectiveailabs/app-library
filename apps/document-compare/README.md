@@ -135,7 +135,7 @@ data and API routes.
 
 ## Verification and license
 
-On December 21, 2026, the backend's 17 tests, the interface's 20 tests, the TypeScript
+On December 21, 2026, the backend's 18 tests, the interface's 20 tests, the TypeScript
 check and the release build passed. The local sample ran with uploads, failures and
 deletion checked in a browser, and the backend's routes and tools ran in Cloudflare's
 local Python Workers runtime.

@@ -69,11 +69,28 @@ def _context(lines, index):
     return "\n".join(line[0] for line in lines[max(0, index - 1):index + 2]).strip()[:200]
 
 
+def _opcodes(a, b):
+    """difflib's opcodes, with the unchanged start and end matched first.
+
+    In a text full of repeated lines, difflib alone can pair the wrong copies and mark unchanged lines.
+    autojunk would make it ignore lines that repeat often in a long text."""
+    shorter = min(len(a), len(b))
+    start = next((i for i in range(shorter) if a[i] != b[i]), shorter)
+    rest = shorter - start
+    end = next((i for i in range(rest) if a[-1 - i] != b[-1 - i]), rest)
+    if start:
+        yield "equal", 0, start, 0, start
+    middle = difflib.SequenceMatcher(None, a[start:len(a) - end], b[start:len(b) - end], autojunk=False)
+    for tag, i1, i2, j1, j2 in middle.get_opcodes():
+        yield tag, i1 + start, i2 + start, j1 + start, j2 + start
+    if end:
+        yield "equal", len(a) - end, len(a), len(b) - end, len(b)
+
+
 def _compare(a, b, out):
     """Diff two lists of _lines() into `out`. Returns one left/right block."""
     left, right, count = [], [], 0
-    matcher = difflib.SequenceMatcher(None, [line[0] for line in a], [line[0] for line in b])
-    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+    for tag, i1, i2, j1, j2 in _opcodes([line[0] for line in a], [line[0] for line in b]):
         old, new = a[i1:i2], b[j1:j2]
         if tag == "equal":
             for (text, *_), (same, *_) in zip(old, new):
