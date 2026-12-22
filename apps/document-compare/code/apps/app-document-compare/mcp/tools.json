@@ -1,0 +1,438 @@
+[
+  {
+    "name": "list_comparisons",
+    "description": "List the team's document comparisons, newest first: id, both document names, change counts, page counts, status and date.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Default 20"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_comparison",
+    "description": "Read one comparison's summary: names, counts, mode, pages left out, how many changes are annotated, and any saved coverage impact and filing context.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "description": "The comparison's id from list_comparisons"
+        }
+      },
+      "required": [
+        "comparison_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_changes",
+    "description": "Read a comparison's changes in reading order, with their text, page, surrounding lines and any saved annotation. Filter by type or page; page through with offset. A change with next_text_offset has more text: call again with its change_id and that text_offset.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "description": "The comparison's id from list_comparisons"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "addition",
+            "deletion",
+            "modification"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "change_id": { "type": "string", "description": "Read only this change" },
+        "text_offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "With change_id: the next_text_offset of the previous answer"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Default 40"
+        }
+      },
+      "required": [
+        "comparison_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_change_annotations",
+    "description": "Save a one-sentence coverage explanation and coverage effect for up to 50 changes. The whole team sees them in the Context and Summary tabs. Saving a change again replaces its annotation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "description": "The comparison's id from list_comparisons"
+        },
+        "annotations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "change_id": {
+                "type": "string",
+                "description": "The change's id from get_changes, e.g. c3"
+              },
+              "explanation": {
+                "type": "string",
+                "description": "One sentence on the coverage consequence"
+              },
+              "coverage_effect": {
+                "type": "string",
+                "enum": [
+                  "broadens",
+                  "restricts",
+                  "clarifies",
+                  "editorial"
+                ]
+              }
+            },
+            "required": [
+              "change_id",
+              "explanation",
+              "coverage_effect"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "comparison_id",
+        "annotations"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_coverage_impact",
+    "description": "Save the overall coverage classification and its reasons, replacing any saved before. The whole team sees it in the Coverage Impact tab.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "description": "The comparison's id from list_comparisons"
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "broadens",
+            "restricts",
+            "clarifies",
+            "editorial",
+            "new_form",
+            "withdrawn"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "description": "One plain-English paragraph"
+        },
+        "material_changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The changes that matter, most important first"
+        },
+        "sources": {
+          "type": "array",
+          "description": "Filings read for this analysis",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "explanatory_memo",
+                  "form_pdf",
+                  "form_text",
+                  "filing_memo"
+                ]
+              },
+              "serff": {
+                "type": "string",
+                "description": "SERFF tracking number"
+              },
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "edition": {
+                "type": "string",
+                "description": "Form edition"
+              },
+              "section": {
+                "type": "string",
+                "description": "Section heading"
+              }
+            },
+            "required": [
+              "type",
+              "serff"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "comparison_id",
+        "classification",
+        "rationale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_filing_context",
+    "description": "Save what SERFF filings say about the compared form: its identity, state status and objections. Replaces any saved before. The whole team sees it in the Filing Context tab.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "comparison_id": {
+          "type": "string",
+          "description": "The comparison's id from list_comparisons"
+        },
+        "form_identity": {
+          "type": "object",
+          "description": "One form: form_number, form_name, edition_a, edition_b, supersedes, mandatory, filing_designation. Two different forms: form_number_a and _b, form_name_a and _b, issuer_a and _b.",
+          "properties": {
+            "form_number": {
+              "type": "string"
+            },
+            "form_name": {
+              "type": "string"
+            },
+            "edition_a": {
+              "type": "string"
+            },
+            "edition_b": {
+              "type": "string"
+            },
+            "supersedes": {
+              "type": "string"
+            },
+            "filing_designation": {
+              "type": "string"
+            },
+            "form_number_a": {
+              "type": "string"
+            },
+            "form_number_b": {
+              "type": "string"
+            },
+            "form_name_a": {
+              "type": "string"
+            },
+            "form_name_b": {
+              "type": "string"
+            },
+            "issuer_a": {
+              "type": "string"
+            },
+            "issuer_b": {
+              "type": "string"
+            },
+            "mandatory": {
+              "type": "boolean", "description": "Only if a filing says so; leave out when unknown"
+            }
+          },
+          "additionalProperties": false
+        },
+        "state_approval": {
+          "type": "object",
+          "description": "Two-letter state codes by status",
+          "properties": {
+            "approved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "filed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pending": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "disapproved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "not_filed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unknown": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "objections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "tracking": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "carrier_response": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "comparison_note": {
+          "type": "string",
+          "description": "A note shown above the tab, e.g. a limit of the comparison"
+        }
+      },
+      "required": [
+        "comparison_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "serff_sql",
+    "description": "Run one read-only SQL query on the SERFF catalog. Returns up to 500 rows.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "A read-only SQL query"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_filing_files",
+    "description": "List the files in one SERFF filing: forms, rate and rule exhibits, memos and correspondence.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string",
+          "description": "SERFF tracking number"
+        }
+      },
+      "required": [
+        "t"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_filing_file",
+    "description": "Read the extracted text of one file in a SERFF filing, 40,000 characters at a time.",
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "t": {
+          "type": "string",
+          "description": "SERFF tracking number"
+        },
+        "path": {
+          "type": "string",
+          "description": "Path inside the filing, as list_filing_files shows it"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Character to start from; use it when the last read said more"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 40000
+        }
+      },
+      "required": [
+        "t",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

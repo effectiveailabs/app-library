@@ -1,0 +1,25 @@
+{
+  "id": "app-document-compare",
+  "title": "Document Compare",
+  "description": "Compare two PDFs: visual highlights, redline markup, line-by-line diffs and a filterable summary of every change.",
+  "icon": "📑",
+  "agentName": "general-agent",
+  "hasUi": true,
+  "runtime": {
+    "kind": "cloudflare_worker",
+    "language": "python",
+    "entrypoint": "worker/app_backend.py"
+  },
+  "sequence": [
+    {
+      "type": "send",
+      "message": {
+        "type": "text",
+        "text": "Welcome to Document Compare.\n\nAsk what changed between two documents, what a change means for coverage, or for a summary to send to a broker."
+      }
+    }
+  ],
+  "effectiveCapabilities": [
+    "serff:view"
+  ]
+}

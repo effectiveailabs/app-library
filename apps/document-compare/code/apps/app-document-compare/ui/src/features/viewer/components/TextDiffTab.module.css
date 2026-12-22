@@ -1,0 +1,14 @@
+.diff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.col-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  backdrop-filter: blur(8px);
+}
