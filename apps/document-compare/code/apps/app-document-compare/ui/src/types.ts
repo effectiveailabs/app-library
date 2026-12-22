@@ -68,7 +68,7 @@ export interface FormIdentity {
   supersedes?: string;
   mandatory?: boolean;
   filing_designation?: string;
-  // Cross-form comparison fields (proprietary vs ISO)
+  // Set when the comparison is of two different forms
   form_number_a?: string;
   form_number_b?: string;
   form_name_a?: string;
@@ -96,19 +96,10 @@ export interface Objection {
   note?: string;
 }
 
-export interface InventoryEntry {
-  form_number: string;
-  title?: string;
-  status: 'new' | 'revised' | 'withdrawn';
-  theme?: string;
-  child_comparison_id?: string | null;
-}
-
 export interface FilingContext {
   form_identity?: FormIdentity;
   state_approval?: StateApproval;
   objections?: Objection[];
-  inventory?: InventoryEntry[];
   comparison_note?: string;
 }
 
