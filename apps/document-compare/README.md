@@ -138,9 +138,13 @@ data and API routes.
 On December 21, 2026, the backend's 12 tests, the interface's 20 tests, the TypeScript
 check and the release build passed. The local sample ran with uploads, failures and
 deletion checked in a browser, and the backend's routes and tools ran in Cloudflare's
-local Python Workers runtime. The app has not yet been published to a workspace, so
-sign-in, the compare job on Effective's job service, the agent and live SERFF calls were
-outside these checks.
+local Python Workers runtime.
+
+The same day, a private preview on an Effective workspace compared two editions of a form
+and two different forms, and refused a PDF without text. Each took about 20 seconds.
+Deleting was not repeated there. A preview cannot run the app's agent, so the agent and
+live SERFF calls have not been tested. The screenshots come from the local sample, which
+includes example agent analysis.
 
 The example is MIT licensed. Dependencies retain their own licenses. PyMuPDF, which
 Effective’s job environment provides and the local sample installs, is available under the

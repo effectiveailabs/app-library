@@ -15,6 +15,9 @@ const base = `/teamapps/${manifest.id}/`;
 export default defineConfig({
   base,
   plugins: [themePlugin(), tailwindcss(), react()],
+  // The UI library ships 32 font files. Inline them: with that many files, a preview's asset check
+  // failed on Effective.
+  build: { assetsInlineLimit: (file) => (/\.(?:woff2?|otf|ttf)$/.test(file) ? true : undefined) },
   server: {
     allowedHosts: true,
     proxy: {
