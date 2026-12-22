@@ -81,6 +81,8 @@ with `form_number`, `form_name`, `edition_date`, `company_name`, `state` and
 
 - Take tracking numbers, form numbers, edition dates, statuses and quotes only
   from query results or filing text. Never guess them.
+- Leave out every field you did not find, including `mandatory`: `false` tells the
+  team that the form is optional.
 - If a form number returns nothing, search for close matches and confirm the
   right one with the person before you continue.
 - Not finding a state's filing does not mean the form is not filed there. Use

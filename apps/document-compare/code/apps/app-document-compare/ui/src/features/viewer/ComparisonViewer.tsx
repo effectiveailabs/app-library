@@ -183,7 +183,7 @@ export function ComparisonViewer({ comparisonId, onBack }: ComparisonViewerProps
         </div>
 
         <div className="mx-auto max-w-7xl px-6">
-          <div className="-mb-px flex gap-1">
+          <div className="-mb-px flex flex-wrap gap-1">
             {TABS.map((tab) => {
               if (!isComplete) return null;
               // These tabs only appear once the app's agent has saved their content.
@@ -195,7 +195,7 @@ export function ComparisonViewer({ comparisonId, onBack }: ComparisonViewerProps
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    'relative px-3 py-2.5 text-sm font-medium transition-colors',
+                    'relative whitespace-nowrap px-3 py-2.5 text-sm font-medium transition-colors',
                     activeTab === tab.id
                       ? 'text-foreground'
                       : 'text-muted-foreground hover:text-foreground',

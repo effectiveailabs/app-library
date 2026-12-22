@@ -271,7 +271,7 @@
               "type": "string"
             },
             "mandatory": {
-              "type": "boolean"
+              "type": "boolean", "description": "Only if a filing says so; leave out when unknown"
             }
           },
           "additionalProperties": false

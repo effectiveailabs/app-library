@@ -140,11 +140,13 @@ check and the release build passed. The local sample ran with uploads, failures 
 deletion checked in a browser, and the backend's routes and tools ran in Cloudflare's
 local Python Workers runtime.
 
-The same day, a private preview on an Effective workspace compared two editions of a form
-and two different forms, and refused a PDF without text. Each took about 20 seconds.
-Deleting was not repeated there. A preview cannot run the app's agent, so the agent and
-live SERFF calls have not been tested. The screenshots come from the local sample, which
-includes example agent analysis.
+The same day, a copy was previewed and published on an Effective workspace. It compared
+two editions of a form, two different forms and a pair that differed by one number, and
+refused a PDF without text. Each took about 20 seconds. The app's agent analyzed a
+comparison, searched live SERFF data, quoted a filing and saved both results to the app.
+That test led to small layout and agent instruction fixes, which were checked locally but
+not published again. Deleting was checked only locally. The screenshots come from the
+local sample, which includes example agent analysis.
 
 The example is MIT licensed. Dependencies retain their own licenses. PyMuPDF, which
 Effective’s job environment provides and the local sample installs, is available under the
